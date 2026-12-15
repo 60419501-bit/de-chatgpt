@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROSARIO · Chocolates de cacao</title>
+<meta name="description" content="Chocolates artesanales hechos con cacao de La Convención, Cusco. Pide desde tu celular y paga con Yape.">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff6e8;--bg2:#ffeccf;--card:#fffdf8;--tx:#3b1f14;--mut:#7a5a48;--btn:#5a2e1b;--btnt:#fff6e8;--gold:#fcc400;--gold2:#e0a000;--red:#c62400;--org:#ff6600;--bd:#ecd6b6;--sh:0 10px 30px rgba(90,46,27,.15);--glow:rgba(252,196,0,.45);--choc:#2a1408}
+[data-theme=dark]{--bg:#1c110b;--bg2:#27170f;--card:#2d1b12;--tx:#fff1dc;--mut:#d2b497;--btn:#fcc400;--btnt:#2a1408;--bd:#4a2f20;--sh:0 10px 30px rgba(0,0,0,.5);--glow:rgba(252,196,0,.28)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Open Sans',sans-serif;background:var(--bg);color:var(--tx);transition:background .4s,color .4s;line-height:1.6;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 90% -5%,rgba(252,196,0,.16),transparent 60%),radial-gradient(700px 500px at -5% 40%,rgba(198,36,0,.08),transparent 60%)}
+h1,h2,h3,.pf{font-family:'Playfair Display',Georgia,serif}
+.ui{font-family:Poppins,sans-serif}
+button,select,input,textarea{font:inherit;color:inherit}
+img{max-width:100%}
+/* botones */
+.btn{position:relative;overflow:hidden;background:var(--btn);color:var(--btnt);border:0;border-radius:999px;padding:.65em 1.4em;font:600 .95rem Poppins,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s;box-shadow:0 3px 0 var(--gold)}
+.btn:after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.btn:hover:after{left:130%}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--gold),0 10px 22px var(--glow)}
+.btn:active{transform:translateY(1px);box-shadow:0 1px 0 var(--gold)}
+.btn.sec{background:transparent;color:var(--tx);border:2px solid var(--btn);box-shadow:none}
+.btn.sec:hover{box-shadow:0 8px 18px var(--glow)}
+.btn.sm{padding:.4em 1em;font-size:.82rem}
+.btn.gold{background:linear-gradient(135deg,#ffd84a,var(--gold) 45%,var(--gold2));color:#2a1408;box-shadow:0 3px 0 #2a1408}
+.btn.gold:hover{box-shadow:0 6px 0 #2a1408,0 10px 26px rgba(252,196,0,.55)}
+input,select,textarea{width:100%;padding:.65em .9em;border-radius:12px;border:2px solid var(--bd);background:var(--card);margin:.3em 0 .8em;transition:border-color .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--org);box-shadow:0 0 0 4px rgba(255,102,0,.15)}
+/* ===== CORTINA ===== */
+#curtain{position:fixed;inset:0;z-index:100;display:flex;pointer-events:all;overflow:hidden;background:#12070a}
+#curtain.gone{display:none}
+#curtain{transition:background .5s}#curtain.open{background:transparent}#curtain.open .cb{opacity:0;transition:opacity .5s}
+#curtain:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0,rgba(255,214,102,.35),transparent 55%);z-index:3;pointer-events:none;transition:opacity .8s}
+.cp{flex:1;position:relative;z-index:1;transition:transform 1.5s cubic-bezier(.77,0,.18,1);overflow:hidden;
+background:
+linear-gradient(90deg,rgba(0,0,0,.55),transparent 18%,transparent 82%,rgba(0,0,0,.45)),
+repeating-linear-gradient(90deg,#4b0f12 0,#7a1d1f 22px,#a02a28 38px,#7a1d1f 54px,#3f0b0e 78px,#2a0608 96px,#4b0f12 118px)}
+.cp:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent 30%,transparent 70%,rgba(0,0,0,.55));pointer-events:none}
+.cp:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:
+radial-gradient(circle at 50% 0,var(--gold) 0 2.5px,transparent 3px) 0 0/14px 14px,
+repeating-linear-gradient(90deg,var(--gold) 0 2px,transparent 2px 7px) 0 8px/100% 38px no-repeat;
+-webkit-mask:linear-gradient(180deg,#000,#000 70%,transparent);mask:linear-gradient(180deg,#000,#000 70%,transparent);opacity:.9;filter:drop-shadow(0 0 6px rgba(252,196,0,.6))}
+.cp.l{border-right:3px solid transparent;box-shadow:inset -26px 0 40px rgba(0,0,0,.55);transition:transform 1.5s cubic-bezier(.77,0,.18,1),border-color .4s}
+.cp.r{border-left:3px solid transparent;box-shadow:inset 26px 0 40px rgba(0,0,0,.55);transition:transform 1.5s cubic-bezier(.77,0,.18,1),border-color .4s}
+#curtain.open .cp.l{border-right-color:var(--gold);box-shadow:inset -22px 0 38px rgba(0,0,0,.5),4px 0 20px rgba(252,196,0,.4)}
+#curtain.open .cp.r{border-left-color:var(--gold);box-shadow:inset 22px 0 38px rgba(0,0,0,.5),-4px 0 20px rgba(252,196,0,.4)}
+.cp.l,.cp.r{animation:sway 5s ease-in-out infinite alternate}
+.cp.r{animation-delay:-2.5s}
+@keyframes sway{to{filter:brightness(1.18)}}
+#curtain.open .cp.l{transform:translateX(-102%) skewX(4deg)}
+#curtain.open .cp.r{transform:translateX(102%) skewX(-4deg)}
+#valance{position:absolute;top:0;left:0;right:0;height:96px;z-index:4;pointer-events:none;transition:transform 1.2s .3s,opacity 1s .3s;
+background:
+radial-gradient(circle at 50% 100%,#7a1d1f 0 46px,transparent 47px) 0 100%/96px 60px repeat-x,
+linear-gradient(180deg,#2a0608,#5a1216 65%,#7a1d1f);
+filter:drop-shadow(0 10px 14px rgba(0,0,0,.6))}
+#valance:before{content:"";position:absolute;top:10px;left:0;right:0;height:10px;border-radius:6px;background:linear-gradient(180deg,#fff0a8,var(--gold) 40%,#a37100);box-shadow:0 0 14px rgba(252,196,0,.7)}
+#curtain.open #valance{transform:translateY(-110%);opacity:0}
+#spot{position:absolute;inset:0;z-index:3;pointer-events:none;background:conic-gradient(from 180deg at 50% -6%,transparent 160deg,rgba(255,226,140,.16) 172deg,rgba(255,226,140,.26) 180deg,rgba(255,226,140,.16) 188deg,transparent 200deg);mix-blend-mode:screen;transition:opacity .8s}
+#flash{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 50%,rgba(255,226,140,.95),rgba(252,196,0,.4) 30%,transparent 65%);opacity:0;pointer-events:none}
+#curtain.open #flash{animation:flash 1.5s .1s both}
+@keyframes flash{0%{opacity:0;transform:scale(.4)}35%{opacity:1}100%{opacity:0;transform:scale(1.6)}}
+#curtain.open #spot,#curtain.open:before{opacity:0}
+#cmid{position:absolute;inset:0;z-index:5;display:grid;place-content:center;justify-items:center;text-align:center;color:#fff1dc;transition:opacity .6s,transform .9s}
+#medal{position:relative;width:190px;height:190px;display:grid;place-items:center;animation:pop 1.2s cubic-bezier(.2,1.3,.4,1) both}
+#medal:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,var(--gold),#fff3b0,var(--gold2),var(--gold),#fff3b0,var(--gold));animation:spin 6s linear infinite;filter:blur(.3px);box-shadow:0 0 50px rgba(252,196,0,.65),0 0 120px rgba(252,196,0,.3)}
+#medal:after{content:"";position:absolute;inset:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffdf6,#ffe9c0)}
+#medal img{position:relative;z-index:2;width:150px;filter:drop-shadow(0 4px 6px rgba(90,46,27,.3))}
+#cmid h2{font:800 clamp(2rem,6vw,3.4rem) 'Playfair Display',serif;margin-top:1.3rem;letter-spacing:.32em;padding-left:.32em;color:var(--gold);filter:drop-shadow(0 3px 8px rgba(0,0,0,.6))}
+#cmid h2 span{display:inline-block;animation:letter .8s both;background:linear-gradient(180deg,#fff7cc,var(--gold) 55%,#b98200);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+#cmid .orn{display:flex;align-items:center;gap:.7rem;color:var(--gold);margin:.5rem 0;animation:up 1s 1.3s both}
+#cmid .orn i{display:block;width:70px;height:2px;background:linear-gradient(90deg,transparent,var(--gold))}
+#cmid .orn i:last-child{transform:scaleX(-1)}
+#cmid p{color:#ffe7b0;font-style:italic;font-family:'Playfair Display',serif;font-size:1.15rem;animation:up 1s 1.5s both}
+#ld{width:min(240px,60vw);height:4px;border-radius:9px;background:rgba(255,255,255,.18);margin-top:1.6rem;overflow:hidden;animation:up 1s 1.7s both}
+#ld i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold2),#fff3b0);box-shadow:0 0 10px var(--gold);animation:load 2.2s .3s ease-out forwards}
+#cmid small{margin-top:.8rem;color:#e8c98a;letter-spacing:.2em;font-size:.72rem;text-transform:uppercase;animation:up 1s 2s both,blink 2s 3s infinite}
+#curtain.open #cmid{opacity:0;transform:scale(1.35)}
+.cb{position:absolute;z-index:4;font-size:1.5rem;animation:fall linear infinite;opacity:.7;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));pointer-events:none}
+@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes pop{from{transform:scale(0) rotate(-200deg);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes letter{from{opacity:0;transform:translateY(34px) scale(.6);filter:blur(6px)}}
+@keyframes load{to{width:100%}}
+@keyframes blink{50%{opacity:.35}}
+/* ===== header ===== */
+#sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--red),var(--org),var(--gold));box-shadow:0 0 10px var(--gold)}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px) saturate(1.4);border-bottom:2px solid var(--bd);transition:box-shadow .3s}
+header.sc{box-shadow:0 8px 30px rgba(42,20,8,.18)}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:.5rem;padding:.45rem 1rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font:800 1.45rem 'Playfair Display',serif;letter-spacing:.06em;color:var(--red);cursor:pointer;margin-right:auto}
+.logo img{height:44px;transition:transform .5s}.logo:hover img{transform:rotate(-8deg) scale(1.1)}
+.nav a{color:var(--tx);text-decoration:none;font:600 .92rem Poppins,sans-serif;padding:.45em .9em;border-radius:999px;cursor:pointer;position:relative;transition:background .2s,color .2s}
+.nav a:hover,.nav a.on{background:var(--bg2);color:var(--red)}
+[data-theme=dark] .nav a:hover,[data-theme=dark] .nav a.on{color:var(--gold)}
+.nav select{width:auto;margin:0;padding:.35em .6em;border-radius:999px}
+#cartb{position:relative}#cartb.bump{animation:bump .5s}
+@keyframes bump{30%{transform:scale(1.25) rotate(-6deg)}60%{transform:scale(.95)}}
+#cnt{position:absolute;top:-7px;right:-7px;background:var(--red);color:#fff;border-radius:50%;font-size:.7rem;min-width:20px;height:20px;display:grid;place-items:center;border:2px solid var(--bg)}
+main{max-width:1180px;margin:auto;padding:1rem}
+.view{display:none}.view.on{display:block;animation:fade .55s}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}}
+/* revelar al scroll */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none}
+/* ===== HERO / carrusel ===== */
+#car{position:relative;height:540px;border-radius:32px;overflow:hidden;box-shadow:var(--sh),0 0 0 2px rgba(252,196,0,.35);margin:1rem 0;background:#2a1408;isolation:isolate}
+.sl{position:absolute;inset:0;display:flex;align-items:center;padding:0 7%;opacity:0;transition:opacity 1.1s;color:#fff;visibility:hidden;gap:2rem}
+.sl.on{opacity:1;visibility:visible;z-index:1}
+.sl.out{opacity:0;visibility:visible;transition:opacity 1.1s}
+.bgi{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.18);transition:transform 7s linear;z-index:-2}
+.sl.on .bgi{transform:scale(1)}
+.ov{position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,rgba(25,10,4,.9) 0%,rgba(25,10,4,.62) 45%,rgba(25,10,4,.15) 100%),radial-gradient(circle at 80% 30%,rgba(252,196,0,.25),transparent 50%)}
+.sl .tx{max-width:560px;position:relative;z-index:2;flex:1}
+.sl .tx>*{opacity:0;transform:translateY(30px);transition:all .8s}
+.sl.on .tx>*{opacity:1;transform:none}
+.sl.on .tx>:nth-child(1){transition-delay:.35s}.sl.on .tx>:nth-child(2){transition-delay:.55s}.sl.on .tx>:nth-child(3){transition-delay:.8s}.sl.on .tx>:nth-child(4){transition-delay:1s}
+.kick{display:inline-block;font:600 .78rem Poppins;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(252,196,0,.6);padding:.35em 1em;border-radius:99px;background:rgba(252,196,0,.1);backdrop-filter:blur(4px);margin-bottom:1rem}
+.sl h2{font-size:clamp(2rem,4.8vw,3.6rem);line-height:1.08;text-shadow:0 4px 22px rgba(0,0,0,.5);margin-bottom:.7rem}
+.sl h2 em{color:var(--gold);font-style:italic}
+.sl p{font-size:1.1rem;color:#fbe9cd;max-width:440px}
+.sl .btn{margin-top:1.3rem}
+.fr{position:relative;flex:0 0 300px;height:410px;border-radius:150px 150px 26px 26px;border:3px solid var(--gold);background-size:cover;background-position:center;box-shadow:0 0 0 8px rgba(252,196,0,.18),0 25px 60px rgba(0,0,0,.55),0 0 70px rgba(252,196,0,.35);transform:translateY(40px) scale(.9) rotate(4deg);opacity:0;transition:all 1s .5s cubic-bezier(.2,.9,.3,1.1);z-index:2;display:grid;place-items:center;font-size:7rem;overflow:hidden}
+.fr .em{display:block;animation:bob2 3s infinite ease-in-out;filter:drop-shadow(0 12px 12px rgba(0,0,0,.4))}
+@keyframes bob2{50%{transform:translateY(-14px) rotate(-6deg) scale(1.06)}}
+.fl{position:absolute;z-index:3;font-size:2.4rem;pointer-events:none;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45));animation:fl var(--t) infinite ease-in-out}
+@keyframes fl{50%{transform:translateY(-22px) rotate(var(--r))}}
+.fr:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 5s 2s infinite}
+@keyframes sheen{40%,100%{transform:translateX(120%)}}
+.sl.on .fr{transform:none;opacity:1;animation:float 5s 1.6s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-14px) rotate(-1.5deg)}}
+.sp{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sp i{position:absolute;bottom:-20px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,#fff6c4,var(--gold) 50%,transparent 70%);opacity:0;animation:rise var(--t) linear infinite;animation-delay:var(--dl);left:var(--x)}
+@keyframes rise{10%{opacity:.9}100%{transform:translate(var(--dx),-600px);opacity:0}}
+.ar{position:absolute;top:50%;z-index:5;transform:translateY(-50%);background:rgba(255,255,255,.14);backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.5);border-radius:50%;width:48px;height:48px;font-size:1.4rem;cursor:pointer;color:#fff;transition:all .25s}
+.ar:hover{background:var(--gold);color:#2a1408;box-shadow:0 0 22px var(--gold)}
+#pv{left:14px}#nx{right:14px}
+#dots{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);z-index:5;display:flex;gap:8px}
+#dots i{width:10px;height:10px;border-radius:99px;background:rgba(255,255,255,.5);cursor:pointer;transition:all .4s}
+#dots i.on{width:36px;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+#prog{position:absolute;bottom:0;left:0;height:5px;background:linear-gradient(90deg,var(--org),var(--gold));z-index:5;width:0;box-shadow:0 0 12px var(--gold)}
+#prog.run{width:100%;transition:width 5.5s linear}
+/* marquesina */
+.mq{overflow:hidden;margin:1.6rem -1rem;background:var(--choc);color:var(--gold);border-block:2px solid var(--gold);transform:rotate(-1deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.mq div{display:flex;width:max-content;animation:mq 28s linear infinite;padding:.7rem 0}
+.mq span{font:700 .95rem Poppins;letter-spacing:.25em;text-transform:uppercase;padding:0 1.4rem;white-space:nowrap}
+.mq:hover div{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* títulos de sección */
+.sec{text-align:center}
+.sec h2{font-size:clamp(1.8rem,4vw,2.7rem);margin:2rem 0 .3rem;line-height:1.15}
+.sec h2:after{content:"";display:block;width:90px;height:4px;margin:.6rem auto 0;border-radius:9px;background:linear-gradient(90deg,var(--red),var(--org),var(--gold))}
+.sec p.sub{color:var(--mut);margin:.8rem auto 1.2rem;max-width:560px}
+.eyebrow{font:600 .78rem Poppins;letter-spacing:.3em;text-transform:uppercase;color:var(--red);display:block;margin-top:2rem}
+[data-theme=dark] .eyebrow{color:var(--gold)}
+/* ===== tarjetas con iluminación ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.4rem}
+.card,.feat>div,.step,.box.glow{--mx:50%;--my:50%;position:relative}
+.card{background:var(--card);border-radius:24px;overflow:hidden;box-shadow:var(--sh);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;transform:perspective(900px) rotateX(var(--rx,0)) rotateY(var(--ry,0));animation:cin .7s both;animation-delay:calc(var(--i,0)*70ms)}
+@keyframes cin{from{opacity:0;transform:translateY(30px) scale(.96)}}
+/* borde animado de colores giratorios: solo al pasar el mouse o seleccionar */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes spinb{to{--ang:360deg}}
+.card:after,.feat>div:after,.step:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:2px;background:var(--bd);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:2}
+.card:before,.feat>div:before,.step:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:conic-gradient(from var(--ang),#fcc400,#ff6600,#e8174b,#c026d3,#fcc400);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s;animation:spinb 2.4s linear infinite;animation-play-state:paused}
+.card:hover:before,.feat>div:hover:before,.step:hover:before,.box.nar:hover:before,.card:focus-within:before,.feat>div:focus-within:before,.step:focus-within:before,.box.nar:focus-within:before,.card:focus:before,.feat>div:focus:before,.step:focus:before,.box.nar:focus:before{opacity:1;animation-play-state:running}
+.card:focus,.feat>div:focus,.step:focus{outline:0}
+
+.card:hover,.feat>div:hover,.step:hover{box-shadow:0 18px 44px rgba(90,46,27,.28),0 0 40px var(--glow)}
+
+.card:hover{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0)) rotateY(var(--ry,0))}
+.ph{position:relative;height:190px;display:grid;place-items:center;font-size:4.5rem;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .ph img{transform:scale(1.14) rotate(1deg)}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(25,10,4,.55))}
+.ph .tag{position:absolute;left:12px;top:12px;z-index:2}
+.ph .pb{position:absolute;right:12px;bottom:10px;z-index:2;background:linear-gradient(135deg,#ffd84a,var(--gold));color:#2a1408;font:700 1rem Poppins;padding:.2em .8em;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.card .b{padding:1.1rem 1.2rem 1.3rem;position:relative}
+.card h3{font-size:1.2rem;margin-bottom:.1rem}.card small{color:var(--mut);display:block;margin-bottom:.8rem}
+.tag{font:600 .7rem Poppins;letter-spacing:.06em;background:rgba(255,246,232,.92);padding:.25em .8em;border-radius:99px;color:var(--btn);backdrop-filter:blur(4px)}
+.card .btn{width:100%}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.2rem;margin-top:1rem}
+.feat>div{background:var(--card);border-radius:24px;padding:1.6rem 1.3rem;text-align:center;box-shadow:var(--sh);transition:box-shadow .35s,transform .35s}
+.feat>div:hover{transform:translateY(-6px)}
+.feat span{font-size:2.2rem;display:grid;place-items:center;width:74px;height:74px;margin:0 auto .7rem;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff3b8,var(--gold) 60%,var(--gold2));box-shadow:0 6px 18px var(--glow),inset 0 -4px 8px rgba(0,0,0,.12)}
+.feat b{font:700 1.15rem 'Playfair Display',serif}
+.feat p{color:var(--mut);font-size:.92rem;margin-top:.3rem}
+/* historia */
+.story{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;margin:3rem 0 1rem}
+.arch{position:relative;aspect-ratio:4/5;max-width:420px;margin:auto;width:100%;border-radius:999px 999px 28px 28px;border:3px solid var(--gold);background:var(--bg2) center/cover;box-shadow:0 0 0 10px rgba(252,196,0,.15),0 30px 60px rgba(42,20,8,.4),0 0 80px var(--glow);overflow:hidden;display:grid;place-items:center;font-size:8rem}
+.arch:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-120%);animation:sheen 6s 1s infinite}
+.badge{position:absolute;right:-6px;bottom:30px;background:var(--choc);color:var(--gold);border:2px solid var(--gold);border-radius:20px;padding:.7rem 1.1rem;font:700 .9rem Poppins;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:float 5s infinite ease-in-out;text-align:center;z-index:2;line-height:1.3}
+.badge b{display:block;font:800 1.7rem 'Playfair Display';color:#fff1dc}
+.stwrap{position:relative;max-width:420px;margin:auto;width:100%}
+.story h2{font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.15;margin:.4rem 0 .8rem}
+.story h2 em{color:var(--red);font-style:italic}[data-theme=dark] .story h2 em{color:var(--gold)}
+.story p{color:var(--mut);margin-bottom:.9rem}
+.chk{list-style:none;padding:0;margin:1rem 0 1.3rem}.chk li{padding:.25rem 0 .25rem 2rem;position:relative;font-weight:600}
+.chk li:before{content:"✦";position:absolute;left:0;color:var(--gold2);font-size:1.2rem}
+/* pasos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem;margin:1.4rem 0;counter-reset:s}
+.step{background:var(--card);border-radius:24px;padding:1.6rem 1.2rem 1.3rem;text-align:center;box-shadow:var(--sh);counter-increment:s;transition:box-shadow .35s,transform .35s}
+.step:hover{transform:translateY(-6px)}
+.step i{font-style:normal;font-size:2.3rem;display:block;margin-bottom:.3rem;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.step:nth-child(n):before{opacity:.8}
+.step em{position:absolute;top:10px;right:16px;font:800 2.4rem 'Playfair Display';color:var(--bd);font-style:normal;z-index:1}
+.step b{font:700 1.1rem 'Playfair Display',serif;display:block}.step p{font-size:.88rem;color:var(--mut)}
+/* banner */
+.banner{position:relative;margin:3rem 0 1rem;border-radius:32px;overflow:hidden;min-height:340px;display:grid;place-items:center;text-align:center;color:#fff;padding:2.5rem 1.4rem;background:linear-gradient(135deg,#5a2e1b,#c62400) center/cover;box-shadow:var(--sh),0 0 0 2px rgba(252,196,0,.35);isolation:isolate}
+.banner .bg{position:absolute;inset:0;background-size:cover;background-position:center;z-index:-2;transition:transform 8s}
+.banner:hover .bg{transform:scale(1.08)}
+.banner:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(25,10,4,.55),rgba(25,10,4,.82));z-index:-1}
+.banner h2{font-size:clamp(1.9rem,4.4vw,3.2rem);max-width:700px;line-height:1.12;text-shadow:0 3px 20px rgba(0,0,0,.6)}
+.banner h2 em{color:var(--gold)}
+.banner p{max-width:520px;margin:.8rem auto 1.2rem;color:#fbe9cd}
+/* chips filtro */
+#fil{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.4rem 0 1.5rem}
+#fil button{font:600 .85rem Poppins;border:2px solid var(--bd);background:var(--card);border-radius:99px;padding:.45em 1.1em;cursor:pointer;transition:all .25s}
+#fil button:hover{border-color:var(--gold);box-shadow:0 0 16px var(--glow)}
+#fil button.on{background:var(--btn);color:var(--btnt);border-color:var(--btn);box-shadow:0 4px 0 var(--gold)}
+.box{background:var(--card);border:2px solid var(--bd);border-radius:24px;padding:1.5rem;box-shadow:var(--sh);margin-bottom:1rem}
+.box.nar{max-width:440px;margin:1.5rem auto;position:relative}
+.box.nar:before{content:"";position:absolute;inset:-2px;border-radius:26px;padding:3px;background:conic-gradient(from var(--ang),#fcc400,#ff6600,#e8174b,#c026d3,#fcc400);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none;opacity:0;transition:opacity .35s;animation:spinb 2.4s linear infinite;animation-play-state:paused}
+
+
+.box.nar h2{text-align:center;margin-bottom:.6rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{padding:.55em;border-bottom:1px solid var(--bd);text-align:left}
+.st{padding:.15em .7em;border-radius:99px;font-size:.78rem;font-weight:600;background:var(--gold);color:#2a1408}
+/* carrito */
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:70;padding:1.3rem;transform:translateX(105%);transition:transform .5s cubic-bezier(.2,.8,.2,1);overflow:auto;box-shadow:-14px 0 40px rgba(0,0,0,.35);border-left:3px solid var(--gold)}
+#drawer.on{transform:none}
+#veil{position:fixed;inset:0;background:rgba(20,8,3,.55);backdrop-filter:blur(3px);z-index:65;opacity:0;pointer-events:none;transition:opacity .4s}
+#veil.on{opacity:1;pointer-events:all}
+.li{display:flex;gap:.8rem;align-items:center;padding:.7rem 0;border-bottom:1px solid var(--bd)}.li b{flex:1;font-weight:600}
+.li .th{width:54px;height:54px;border-radius:14px;background:var(--bg2) center/cover;display:grid;place-items:center;font-size:1.6rem;flex:none;border:2px solid var(--gold)}
+.q button{width:28px;height:28px;border-radius:50%;border:2px solid var(--bd);background:var(--card);cursor:pointer;transition:all .2s}.q button:hover{background:var(--gold);border-color:var(--gold);color:#2a1408}
+#toast{position:fixed;bottom:100px;left:50%;transform:translate(-50%,40px);background:var(--btn);color:var(--btnt);padding:.75em 1.5em;border-radius:99px;z-index:90;opacity:0;transition:all .4s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.35),0 0 0 2px var(--gold)}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* footer */
+footer{position:relative;margin-top:5rem;background:radial-gradient(800px 320px at 50% 55%,rgba(252,196,0,.1),transparent 70%),linear-gradient(180deg,#2a1408,#160a04);color:#fff1dc;text-align:center;padding:3.5rem 1rem 2rem}
+footer:before{content:"";position:absolute;left:0;right:0;top:-39px;height:40px;background:#2a1408;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C150 0 300 0 450 18s300 22 450 4 220-16 300-6v28z'/%3E%3C/svg%3E") center/100% 100%;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V22C150 0 300 0 450 18s300 22 450 4 220-16 300-6v28z'/%3E%3C/svg%3E") center/100% 100%}
+footer .lg{width:112px;height:112px;object-fit:contain;background:#fff6e8;border-radius:50%;padding:0;box-shadow:0 0 0 3px var(--gold),0 0 40px rgba(252,196,0,.45)}
+footer h3{font-size:1.7rem;margin-top:.8rem;letter-spacing:.1em}
+.soc{display:flex;justify-content:center;gap:.8rem;margin:1.2rem 0;flex-wrap:wrap}
+.soc a{display:inline-flex;align-items:center;gap:.6em;color:#fff1dc;text-decoration:none;font:600 .9rem Poppins;padding:.5em 1.2em .5em .6em;border-radius:99px;background:rgba(255,255,255,.08);border:1.5px solid rgba(252,196,0,.35);backdrop-filter:blur(6px);transition:transform .3s,box-shadow .3s,background .3s,border-color .3s}
+.soc a img{width:30px;height:30px;object-fit:contain;transition:transform .4s}.soc a img.tt{box-shadow:0 0 0 1.5px rgba(255,255,255,.55);border-radius:50%}
+.soc a:hover{transform:translateY(-4px);background:rgba(252,196,0,.16);border-color:var(--gold);box-shadow:0 10px 26px rgba(0,0,0,.5),0 0 22px rgba(252,196,0,.35)}.soc a:hover img{transform:rotate(-10deg) scale(1.15)}
+footer small{color:#d2b497;display:block;margin-top:.6rem}
+/* mascota */
+#bot{position:fixed;right:16px;bottom:16px;z-index:80;display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+#bub{background:var(--card);border:2px solid var(--gold);padding:.55em .95em;border-radius:16px 16px 4px 16px;box-shadow:var(--sh);font-size:.85rem;max-width:200px;animation:fade .6s}
+#mas{width:84px;overflow:visible;cursor:pointer;background:none;border:0;animation:bob 2.6s infinite ease-in-out;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+#mas svg{overflow:visible}
+.eye{transform-box:fill-box;transform-origin:center;animation:blink2 4s infinite}
+.pu{animation:look 6s infinite ease-in-out}
+@keyframes blink2{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes look{0%,40%,100%{transform:translateX(0)}50%,80%{transform:translateX(-2.5px)}60%,70%{transform:translateX(2.5px)}}
+.arm{transform-box:view-box;transform-origin:84px 88px;animation:wave 1s infinite ease-in-out}
+@keyframes wave{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(22deg)}}
+.arm2{transform-box:view-box;transform-origin:16px 88px;animation:swing 2.6s infinite ease-in-out}
+@keyframes swing{50%{transform:rotate(-8deg)}}
+@keyframes bob{50%{transform:translateY(-12px) rotate(-4deg)}}
+#chat{display:none;width:min(340px,92vw);background:var(--card);border:2px solid var(--bd);border-radius:22px;box-shadow:var(--sh);overflow:hidden}
+#chat.on{display:block;animation:fade .4s}
+#chat header{position:static;background:var(--btn);color:var(--btnt);padding:.7rem 1rem;display:flex;justify-content:space-between;font:600 1rem Poppins;border:0}
+#msgs{height:300px;overflow:auto;padding:.8rem;display:flex;flex-direction:column;gap:.5rem}
+.m{padding:.5em .8em;border-radius:14px;max-width:90%;font-size:.88rem;white-space:pre-line;animation:fade .35s}.m.typing{display:flex;gap:4px;padding:.8em 1em}.m.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:dot 1s infinite}.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}@keyframes dot{50%{transform:translateY(-5px);opacity:.4}}.ma{display:inline-block;margin:.5em .3em 0 0;font:600 .78rem Poppins;background:var(--btn);color:var(--btnt);border:0;border-radius:99px;padding:.35em .9em;cursor:pointer;white-space:normal;transition:transform .2s}.ma:hover{transform:translateY(-2px)}#mas.talk{animation-duration:.5s}.m.b{background:var(--bg2)}.m.u{background:var(--btn);color:var(--btnt);align-self:flex-end}
+#qs{display:flex;flex-wrap:wrap;gap:.3rem;padding:0 .8rem .5rem}#qs button{font-size:.76rem;border:1.5px solid var(--btn);background:none;border-radius:99px;padding:.2em .7em;cursor:pointer}
+#chat form{display:flex;gap:.3rem;padding:.5rem}#chat input{margin:0}
+.hl{outline:4px solid var(--org)!important;outline-offset:4px;animation:pulse 1s infinite}
+@keyframes pulse{50%{outline-color:var(--gold)}}
+#top{position:fixed;left:16px;bottom:16px;z-index:60;width:46px;height:46px;border-radius:50%;border:2px solid var(--gold);background:var(--choc);color:var(--gold);font-size:1.2rem;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:all .35s}
+#top.on{opacity:1;transform:none;pointer-events:all}#top:hover{box-shadow:0 0 22px var(--gold)}
+/* ===== Choco del login ===== */
+.authwrap{max-width:780px;margin:1.5rem auto;display:grid;grid-template-columns:250px 1fr;gap:1.5rem;align-items:center}
+.authwrap .box.nar{margin:0;max-width:none}
+.mascot{text-align:center}.stage{position:relative;display:grid;place-items:center}
+.stage:before{content:"";position:absolute;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(252,196,0,.38),transparent 68%);animation:pulse2 3s infinite ease-in-out}
+@keyframes pulse2{50%{transform:scale(1.12);opacity:.7}}
+#cho{position:relative;width:min(230px,100%);overflow:visible;filter:drop-shadow(0 10px 12px rgba(0,0,0,.25))}
+.mt{display:inline-block;margin-top:.4rem;background:var(--card);border:2px solid var(--gold);border-radius:14px;padding:.4em 1em;font:600 .85rem Poppins;min-height:2.2em}
+.cfloat{animation:cfl 3s infinite ease-in-out}@keyframes cfl{50%{transform:translateY(-5px)}}
+.call,.ceye,.carm{transform-box:fill-box}
+.call{transform-origin:50% 100%}
+.ceye{transform-origin:center;animation:blink2 4s infinite}
+.cpg{transform:translate(var(--px,1.5px),var(--py,.5px));transition:transform .18s}
+.carm{transform-origin:50% 0;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.caL{transform:rotate(10deg)}.caR{transform:rotate(-10deg)}
+#cho[data-st=pass] .caL{transform:rotate(-142deg)}#cho[data-st=pass] .caR{transform:rotate(142deg)}
+.cm2,.cm3{opacity:0}
+#cho[data-st=no] .cm1,#cho[data-g=tongue] .cm1{opacity:0}#cho[data-st=no] .cm2{opacity:1}#cho[data-g=tongue] .cm3{opacity:1}
+#cho[data-st=no] .cpg{transform:translate(0,5px)}
+#cho[data-g=wink] .ceR{animation:cwk 1.2s}
+#cho[data-g=wave] .caR{animation:cwr .4s ease-in-out 4}
+#cho[data-g=hands] .caR,#cho[data-st=yes] .caR{animation:cwr .4s ease-in-out infinite}
+#cho[data-g=hands] .caL,#cho[data-st=yes] .caL{animation:cwl .4s ease-in-out infinite}
+#cho[data-g=tilt] .call{animation:ctl 1.4s}
+#cho[data-g=jump] .call{animation:cjp .5s 2}
+#cho[data-g=tongue] .call{animation:ctl 1.2s}
+#cho[data-st=no] .call{animation:cshk .55s 2}
+#cho[data-st=yes] .call{animation:cjp .45s infinite}
+@keyframes cwk{0%,100%{transform:scaleY(1)}20%,75%{transform:scaleY(.07)}}
+@keyframes cwr{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-178deg)}}
+@keyframes cwl{0%,100%{transform:rotate(150deg)}50%{transform:rotate(178deg)}}
+@keyframes ctl{0%,100%{transform:rotate(0)}30%{transform:rotate(-10deg)}70%{transform:rotate(10deg)}}
+@keyframes cjp{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px)}}
+@keyframes cshk{0%,100%{transform:translateX(0)}25%{transform:translateX(-7px) rotate(-3deg)}75%{transform:translateX(7px) rotate(3deg)}}
+@media(max-width:720px){.authwrap{grid-template-columns:1fr;gap:.6rem}#cho{width:150px}.stage:before{width:170px;height:170px}}
+@media(max-width:860px){.story{grid-template-columns:1fr;gap:2rem}.fr{display:none}}
+@media(max-width:640px){.ar{top:auto;bottom:10px;transform:none;width:38px;height:38px;font-size:1.1rem}#car{height:500px}.sl{padding:0 6%;align-items:flex-end;padding-bottom:70px}.ov{background:linear-gradient(0deg,rgba(25,10,4,.92) 25%,rgba(25,10,4,.35))}.mq{margin-inline:-1rem}.ph{height:170px}.logo{font-size:1.2rem}.badge{right:6px}}
+/* ===== NUEVO: favoritos, detalle, pagos, línea de tiempo, admin ===== */
+.btn[disabled]{opacity:.5;cursor:not-allowed;transform:none}
+.hrt{position:absolute;right:12px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,246,232,.94);font-size:1.15rem;cursor:pointer;display:grid;place-items:center;transition:transform .2s;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0}
+.hrt:hover{transform:scale(1.15)}
+.ph[data-open],.card h3[data-open]{cursor:pointer}
+.ph.ag img{filter:grayscale(.9) brightness(.7)}
+.ag-t{position:absolute;inset:0;z-index:2;display:grid;place-items:center;font:800 1.1rem Poppins;letter-spacing:.25em;color:#fff;background:rgba(25,10,4,.5);pointer-events:none}
+.nocin .card{animation:none}
+.tb{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;max-width:720px;margin:0 auto 1rem}
+.tb input{flex:1 1 220px;margin:0}.tb select{flex:0 1 220px;margin:0}
+/* ventana */
+#modal{position:fixed;inset:0;z-index:85;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(20,8,3,.62);backdrop-filter:blur(4px)}
+#modal.on{display:flex;animation:fade .3s}
+.mbox{position:relative;background:var(--bg);border:3px solid var(--gold);border-radius:26px;box-shadow:var(--sh);width:min(520px,100%);max-height:92vh;overflow:auto;padding:1.4rem}
+.mbox.wide{width:min(780px,100%)}
+.mx{position:absolute;top:10px;right:10px;z-index:3}
+.mbox h2{margin-bottom:.5rem;padding-right:2.5rem}
+.pd{display:grid;grid-template-columns:1fr 1fr;gap:1.3rem;align-items:start}
+.pd .big{position:relative;aspect-ratio:1;border-radius:20px;background-size:cover;background-position:center;display:grid;place-items:center;font-size:6rem;border:2px solid var(--gold);overflow:hidden}
+@media(max-width:640px){.pd{grid-template-columns:1fr}}
+.qty{display:inline-flex;align-items:center;gap:.8rem;background:var(--card);border:2px solid var(--bd);border-radius:99px;padding:.2rem .5rem}
+.qty button{width:32px;height:32px;border-radius:50%;border:0;background:var(--gold);color:#2a1408;font-size:1.1rem;cursor:pointer;font-weight:700}
+.qty b{min-width:1.6rem;text-align:center}
+.mbox label{font-weight:600;font-size:.9rem}
+.mbox hr{border:0;border-top:2px dashed var(--bd);margin:1rem 0}
+.note{font-size:.8rem;color:var(--mut);text-align:center;margin-top:.7rem}
+/* métodos de pago */
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.pm button{background:var(--card);border:2px solid var(--bd);border-radius:18px;padding:1rem .6rem;cursor:pointer;text-align:center;display:flex;flex-direction:column;gap:.2rem;align-items:center;transition:all .25s}
+.pm button span{font-size:2.2rem}.pm button small{color:var(--mut)}
+.pm button:hover{border-color:var(--gold);box-shadow:0 0 18px var(--glow);transform:translateY(-3px)}
+.ypay{text-align:center;background:linear-gradient(180deg,#f3e6fb,#fff);border:2px solid #742284;border-radius:20px;padding:1rem;margin:.8rem 0;color:#2a1408}
+.yamt{font:800 2rem Poppins;color:#742284}
+.qr{display:block;width:min(250px,72%);margin:.5rem auto;border-radius:16px;box-shadow:0 8px 24px rgba(116,34,132,.3)}
+.ynum{display:flex;justify-content:center;align-items:center;gap:.6rem;font:700 1.35rem Poppins;color:#742284;margin:.3rem 0}
+.ypay .btn.sec{color:#742284;border-color:#742284}
+.vpv{max-width:100%;max-height:200px;border-radius:12px;display:block;margin:0 auto .8rem}
+.cc{background:linear-gradient(135deg,#3b1f14,#c62400);color:#fff;border-radius:18px;padding:1.1rem;margin-bottom:.8rem;font-family:Poppins;box-shadow:var(--sh)}
+.cc .num{font-size:1.2rem;letter-spacing:.14em;margin:.9rem 0 .7rem}
+.cc div:last-child{font-size:.78rem;opacity:.9}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+/* pedidos y línea de tiempo */
+.oc{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:1rem 1.1rem;margin-bottom:1rem;box-shadow:var(--sh)}
+.och{display:flex;gap:.7rem;align-items:center;flex-wrap:wrap}
+.oit{color:var(--mut);font-size:.9rem;margin:.4rem 0}
+.oac{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.6rem}
+.tl{display:flex;position:relative;margin:1rem 0 .4rem}
+.tl:before{content:"";position:absolute;top:19px;left:12.5%;right:12.5%;height:4px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--pg,0%),var(--bd) var(--pg,0%))}
+.tl .tp{position:relative;z-index:1;flex:1;text-align:center;font-size:.72rem;font-weight:600;color:var(--mut)}
+.tl .dt{width:40px;height:40px;border-radius:50%;margin:0 auto .3rem;display:grid;place-items:center;background:var(--card);border:3px solid var(--bd);font-size:1.1rem;filter:grayscale(1);opacity:.7}
+.tl .tp.done{color:var(--tx)}
+.tl .tp.done .dt{background:var(--gold);border-color:var(--gold2);filter:none;opacity:1}
+.tl .tp.now .dt{box-shadow:0 0 0 5px var(--glow);animation:pulse2 2s infinite}
+/* estados vacíos */
+.empty{text-align:center;padding:1.4rem 1rem}
+.empty svg{width:100px;height:auto;margin-bottom:.4rem}
+.empty p{color:var(--mut);margin:.2rem 0 .8rem}
+/* reseñas */
+.rvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1rem}
+.rvc{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:1.1rem;box-shadow:var(--sh)}
+.rvc p{margin:.4rem 0;font-style:italic}
+.str{color:var(--gold2);letter-spacing:.12em;font-size:1.1rem}
+#rstars{display:flex;gap:.2rem;margin:.3rem 0}
+#rstars button{background:none;border:0;font-size:1.7rem;cursor:pointer;color:var(--bd);transition:transform .2s;padding:0}
+#rstars button.on{color:var(--gold2)}#rstars button:hover{transform:scale(1.2)}
+#revform{max-width:560px;margin:1rem auto}
+/* admin */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin-bottom:1rem}
+.stat{background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:1rem;box-shadow:var(--sh)}
+.stat small{display:block;color:var(--mut)}.stat b{font:800 1.45rem 'Playfair Display',serif;word-break:break-word}
+.bars{display:flex;align-items:flex-end;gap:.5rem;height:170px;padding-top:.5rem}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.2rem;height:100%}
+.bars i{display:block;width:100%;border-radius:8px 8px 0 0;background:linear-gradient(180deg,var(--gold),var(--org));min-height:3px}
+.bars small{font-size:.68rem;color:var(--mut);text-align:center}
+.pth{width:46px;height:46px;border-radius:12px;background:var(--bg2) center/cover;display:grid;place-items:center;font-size:1.4rem;border:2px solid var(--gold)}
+.apv{max-width:140px;max-height:120px;border-radius:12px;display:block;margin:.3rem 0 .6rem}
+#confetti{position:fixed;inset:0;z-index:120;pointer-events:none}
+/* animaciones en pausa (accesibilidad) */
+html.calm *,html.calm *:before,html.calm *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm .cb,html.calm .sp,html.calm .fl,html.calm #curtain{display:none!important}
+html.calm .card:hover,html.calm .feat>div:hover,html.calm .step:hover{transform:none}
+@media(max-width:640px){.pm{grid-template-columns:1fr}.tl .tp{font-size:.62rem}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="sp"></div>
+
+<div id="curtain">
+<div id="valance"></div><div id="spot"></div><div id="flash"></div>
+<div class="cp l"></div><div class="cp r"></div>
+<div id="cmid"><div id="medal"><img src="img/logo-circulo.png" alt="ROSARIO"></div><h2 id="ct">ROSARIO</h2><div class="orn"><i></i>✦<i></i></div><p>Chocolate hecho con cariño</p><div id="ld"><i></i></div><small>Toca para entrar</small></div>
+</div>
+
+<header><div class="nav">
+<div class="logo" data-go="home"><img src="logo.png" alt="">ROSARIO</div>
+<a data-go="home" class="on">Inicio</a><a data-go="cat">Catálogo</a><a data-sc="resenas" tabindex="0" role="link">Reseñas</a><a data-go="ped" id="lp" hidden>Mis pedidos</a><a data-go="rep" id="lr" hidden>Reportar</a><a data-go="adm" id="la" hidden>Panel admin</a>
+<select id="theme" aria-label="Tema"><option value="sistema">🖥️ Sistema</option><option value="claro">☀️ Claro</option><option value="oscuro">🌙 Oscuro</option></select>
+<button class="btn sm sec" id="calm" title="Pausar o activar las animaciones" aria-pressed="false">⏸ Pausar</button>
+<button class="btn sm" id="cartb">🛒 Pedido<span id="cnt">0</span></button>
+<button class="btn sm sec" id="auth">Ingresar</button>
+</div></header>
+
+<main>
+<section class="view on" id="v-home">
+<div id="car"></div>
+
+<div class="mq" aria-hidden="true"><div id="mqi"></div></div>
+
+<div class="sec rv"><span class="eyebrow">✦ Nuestra esencia ✦</span><h2>¿Por qué ROSARIO?</h2><p class="sub">Cacao de La Convención, Cusco, transformado con tradición.</p></div>
+<div class="feat">
+<div class="rv" style="--d:0"><span>🌱</span><b>Cacao de origen</b><p>Granos seleccionados de chacras de Quillabamba.</p></div>
+<div class="rv" style="--d:1"><span>📱</span><b>Pide desde tu celular</b><p>Arma tu pedido y envía tu comprobante de Yape.</p></div>
+<div class="rv" style="--d:2"><span>🚚</span><b>Entrega cuidada</b><p>Y si algo llega dañado, lo reportas con foto.</p></div>
+</div>
+
+<div class="story">
+<div class="rv stwrap"><div class="arch" id="arch">🌿</div><div class="badge">Desde<b>Quillabamba</b>La Convención · Cusco</div></div>
+<div class="rv" style="--d:1"><span class="eyebrow" style="margin-top:0">✦ Nuestra historia</span><h2>Del árbol a la <em>tableta</em></h2>
+<p>En la selva alta de La Convención crece uno de los cacaos más apreciados del Perú. Lo cosechamos, fermentamos y secamos con paciencia para que cada barra conserve su aroma, su cuerpo y su alma cusqueña.</p>
+<ul class="chk"><li>Granos seleccionados a mano</li><li>Recetas con ingredientes andinos como la quinua</li><li>Hecho en pequeños lotes, con cariño</li></ul>
+<button class="btn gold" data-go="cat">Descubrir sabores</button></div>
+</div>
+
+<div class="sec rv"><span class="eyebrow">✦ El proceso ✦</span><h2>Cuatro pasos de magia</h2></div>
+<div class="steps">
+<div class="step rv" style="--d:0"><em>01</em><i>🌳</i><b>Cosecha</b><p>Las mazorcas maduras se recogen una a una.</p></div>
+<div class="step rv" style="--d:1"><em>02</em><i>🫘</i><b>Fermentado</b><p>Los granos reposan días para desarrollar su sabor.</p></div>
+<div class="step rv" style="--d:2"><em>03</em><i>☀️</i><b>Secado y tostado</b><p>Al sol y al fuego lento, hasta el punto justo.</p></div>
+<div class="step rv" style="--d:3"><em>04</em><i>🍫</i><b>Tableta</b><p>Molido, templado y moldeado con cariño.</p></div>
+</div>
+
+<div class="sec rv"><span class="eyebrow">✦ Los más pedidos ✦</span><h2>Los favoritos</h2><p class="sub">Los antojos que nuestros clientes piden una y otra vez.</p></div><div class="grid" id="fav"></div>
+
+<div class="sec rv" id="resenas"><span class="eyebrow">✦ Opiniones ✦</span><h2>Lo que dicen nuestros clientes</h2><p class="sub">Reseñas de personas que ya probaron ROSARIO.</p></div>
+<div id="revs"></div><div class="box" id="revform"></div>
+
+<div class="banner rv"><div class="bg" id="bnbg"></div>
+<div><span class="kick">✦ Regalos con alma</span><h2 style="margin-top:.8rem">Regala algo <em>dulce</em> con sabor a Cusco</h2><p>Bombones, barras y chocotejas listos para sorprender en cualquier ocasión.</p><button class="btn gold" data-go="cat">Armar mi pedido</button></div></div>
+</section>
+
+<section class="view" id="v-cat"><div class="sec"><span class="eyebrow">✦ Catálogo ✦</span><h2>Catálogo de chocolates</h2><p class="sub">Elige tus antojos y agrégalos a tu pedido.</p></div>
+<div class="tb"><input id="q" type="search" placeholder="🔍 Buscar chocolates…" aria-label="Buscar chocolates" autocomplete="off"><select id="ord" aria-label="Ordenar"><option value="rel">Ordenar: destacados</option><option value="pa">Precio: menor a mayor</option><option value="pd">Precio: mayor a menor</option><option value="az">Nombre A–Z</option></select></div>
+<div id="fil"></div><div class="grid" id="grid"></div></section>
+
+<section class="view" id="v-ped"><div class="sec"><h2>Mis pedidos</h2></div><div class="box" id="mine"></div></section>
+
+<section class="view" id="v-rep"><div class="sec"><h2>Reportar un problema</h2><p class="sub">Cuéntanos qué pasó y adjunta una foto.</p></div>
+<div class="box nar"><label>Pedido</label><select id="rpo"></select><label>Descripción</label><textarea id="rpd" rows="3" placeholder="Ej: el chocolate llegó dañado"></textarea><label>Foto de evidencia (opcional)</label><input type="file" id="rpf" accept="image/*"><button class="btn" id="rps">Enviar reporte</button></div>
+<div class="box"><h3>Mis reportes</h3><div id="myrep"></div></div></section>
+
+<section class="view" id="v-adm"><div class="sec"><h2>Panel del administrador</h2></div>
+<div class="stats" id="stats"></div>
+<div class="box"><h3>Ventas de los últimos 7 días</h3><div class="bars" id="bars"></div></div>
+<div class="box"><h3>Agregar producto</h3><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem"><input id="an" placeholder="Nombre"><input id="ap" type="number" step="0.01" placeholder="Precio S/"><input id="ac" placeholder="Categoría"><input id="ae" placeholder="Emoji 🍫" maxlength="4"><input id="ad" placeholder="Descripción corta"></div>
+<label for="af" style="font-weight:600">Foto del producto (desde tu celular o PC)</label><input type="file" id="af" accept="image/*"><img id="apv" class="apv" alt="Vista previa" hidden>
+<button class="btn sm" id="aadd">Agregar producto</button><div id="alist" style="margin-top:1rem"></div></div>
+<div class="box"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem"><h3>Pedidos</h3><button class="btn sm sec" id="arf">↻ Actualizar</button></div><div id="aord" style="overflow-x:auto"></div></div>
+<div class="box"><h3>Reportes</h3><div id="arep"></div></div></section>
+
+<section class="view" id="v-auth"><div class="authwrap"><div class="mascot"><div class="stage"><svg id="cho" viewBox="0 0 160 180" data-st="idle" aria-hidden="true">
+<ellipse cx="80" cy="170" rx="40" ry="6" fill="rgba(0,0,0,.2)"/>
+<g class="cfloat"><g class="call">
+<ellipse cx="62" cy="158" rx="15" ry="8" fill="#2a1408"/><ellipse cx="98" cy="158" rx="15" ry="8" fill="#2a1408"/>
+<path d="M80 22q4-15 17-10" stroke="#c62400" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="35" y="20" width="90" height="136" rx="20" fill="#5a2e1b" stroke="#2a1408" stroke-width="5"/>
+<g fill="#7a4228"><rect x="45" y="30" width="32" height="26" rx="7"/><rect x="83" y="30" width="32" height="26" rx="7"/><rect x="45" y="60" width="32" height="26" rx="7"/><rect x="83" y="60" width="32" height="26" rx="7"/></g>
+<g class="ceye ceL"><circle cx="62" cy="76" r="11" fill="#fff"/><g class="cpg"><circle cx="64" cy="77" r="5.5" fill="#222"/><circle cx="66" cy="75" r="1.7" fill="#fff"/></g></g>
+<g class="ceye ceR"><circle cx="98" cy="76" r="11" fill="#fff"/><g class="cpg"><circle cx="100" cy="77" r="5.5" fill="#222"/><circle cx="102" cy="75" r="1.7" fill="#fff"/></g></g>
+<ellipse cx="49" cy="104" rx="7" ry="4.5" fill="#ff6600" opacity=".7"/><ellipse cx="111" cy="104" rx="7" ry="4.5" fill="#ff6600" opacity=".7"/>
+<path class="cm1" d="M64 108q16 18 32 0z" fill="#fff" stroke="#2a1408" stroke-width="3.5" stroke-linejoin="round"/>
+<path class="cm2" d="M66 120q14-14 28 0" fill="none" stroke="#2a1408" stroke-width="4.5" stroke-linecap="round"/>
+<g class="cm3"><path d="M64 108q16 18 32 0z" fill="#fff" stroke="#2a1408" stroke-width="3.5" stroke-linejoin="round"/><path d="M74 116q6 16 12 0z" fill="#ff5a7a" stroke="#2a1408" stroke-width="2.5" stroke-linejoin="round"/></g>
+<g transform="translate(35 112)"><g class="carm caL"><rect x="-5" y="0" width="10" height="42" rx="5" fill="#5a2e1b" stroke="#2a1408" stroke-width="3.5"/><circle cx="0" cy="43" r="12" fill="#fcc400" stroke="#2a1408" stroke-width="3.5"/></g></g>
+<g transform="translate(125 112)"><g class="carm caR"><rect x="-5" y="0" width="10" height="42" rx="5" fill="#5a2e1b" stroke="#2a1408" stroke-width="3.5"/><circle cx="0" cy="43" r="12" fill="#fcc400" stroke="#2a1408" stroke-width="3.5"/></g></g>
+</g></g></svg></div><div class="mt" id="cht">¡Hola! Soy Choco 🍫</div></div><div class="box nar"><h2 id="atit">Ingresar</h2>
+<div id="nmw" hidden><label>Nombre</label><input id="nm"></div><label>Correo</label><input id="em" type="email"><label>Contraseña</label><input id="pw" type="password">
+<button class="btn" id="go" style="width:100%">Ingresar</button><p style="text-align:center;margin-top:1rem"><a href="#" id="sw" style="color:var(--red)">Crear cuenta</a></p></div></div></section>
+</main>
+
+<footer><img class="lg" src="img/logo-circulo.png" alt="ROSARIO"><h3 class="pf">ROSARIO Chocolates</h3><p>Quillabamba, La Convención · Cusco, Perú</p><p>📱 Yape y WhatsApp: 930 508 729</p>
+<div class="soc"><a href="https://www.facebook.com/share/1KiDgZk775/" target="_blank" rel="noopener"><img src="img/facebook.png" alt="">Facebook</a><a href="https://www.tiktok.com/@deni987_18" target="_blank" rel="noopener"><img src="img/tiktok.png" alt="" class="tt">TikTok</a><a href="https://www.instagram.com/comyera" target="_blank" rel="noopener"><img src="img/instagram.png" alt="">Instagram</a><a href="https://wa.me/51930508729" target="_blank" rel="noopener"><span style="font-size:1.6rem;line-height:30px;width:30px;text-align:center">💬</span>WhatsApp</a></div>
+<small>© 2026 ROSARIO · Proyecto de Yeral Itusaca · ISTP Urusayhua</small><small>Fotografías: <a href="https://unsplash.com" target="_blank" rel="noopener" style="color:var(--gold)">Unsplash</a></small></footer>
+
+<div id="veil"></div>
+<aside id="drawer"><div style="display:flex;justify-content:space-between;align-items:center"><h2 class="pf">🛒 Mi pedido</h2><button class="btn sm sec" id="cx">✕</button></div><div id="items"></div><h3 id="tot" style="margin:1rem 0"></h3><button class="btn gold" id="conf" style="width:100%">Confirmar pedido</button><a class="btn sec" id="wab" href="#" target="_blank" rel="noopener" style="display:block;text-align:center;text-decoration:none;margin-top:.6rem">💬 Pedir por WhatsApp</a></aside>
+<div id="toast"></div>
+<button id="top" aria-label="Subir">↑</button>
+
+<div id="bot"><div id="chat"><header><span>🍫 Choco · asistente ROSARIO</span><span id="chx" style="cursor:pointer">✕</span></header><div id="msgs"></div><div id="qs"></div><form id="cf"><input id="ci" placeholder="Escribe tu pregunta…" autocomplete="off"><button class="btn sm">➤</button></form></div>
+<div id="bub">¡Hola! Soy Choco 🍫 Pregúntame lo que quieras de ROSARIO</div>
+<button id="mas" aria-label="Abrir guía"><svg viewBox="0 0 100 130"><rect x="14" y="10" width="72" height="112" rx="16" fill="#5a2e1b" stroke="#2a1408" stroke-width="4"/><g fill="#7a4228"><rect x="22" y="18" width="26" height="22" rx="6"/><rect x="52" y="18" width="26" height="22" rx="6"/><rect x="22" y="44" width="26" height="22" rx="6"/><rect x="52" y="44" width="26" height="22" rx="6"/></g><g class="eye"><circle cx="36" cy="62" r="8" fill="#fff"/><circle class="pu" cx="38" cy="63" r="4" fill="#222"/></g><g class="eye"><circle cx="64" cy="62" r="8" fill="#fff"/><circle class="pu" cx="66" cy="63" r="4" fill="#222"/></g><ellipse cx="26" cy="80" rx="6" ry="4" fill="#ff6600" opacity=".7"/><ellipse cx="74" cy="80" rx="6" ry="4" fill="#ff6600" opacity=".7"/><path d="M36 82q14 18 28 0z" fill="#fff" stroke="#2a1408" stroke-width="3" stroke-linejoin="round"/><path d="M50 10q4-12 14-8" stroke="#c62400" stroke-width="5" fill="none" stroke-linecap="round"/><g class="arm"><path d="M84 88Q100 84 104 64" stroke="#2a1408" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M84 88Q100 84 104 64" stroke="#5a2e1b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="105" cy="58" r="10" fill="#fcc400" stroke="#2a1408" stroke-width="3.5"/><path d="M100 50l-1-7M105 48v-8M110 50l2-7" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g class="arm2"><path d="M16 88Q4 92 2 106" stroke="#2a1408" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M16 88Q4 92 2 106" stroke="#5a2e1b" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg></button></div>
+
+<div id="modal" aria-modal="true" role="dialog"><div class="mbox" id="mbox"></div></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<template id="tpl-choco"><svg viewBox="0 0 100 130"><rect x="14" y="10" width="72" height="112" rx="16" fill="#5a2e1b" stroke="#2a1408" stroke-width="4"/><g fill="#7a4228"><rect x="22" y="18" width="26" height="22" rx="6"/><rect x="52" y="18" width="26" height="22" rx="6"/><rect x="22" y="44" width="26" height="22" rx="6"/><rect x="52" y="44" width="26" height="22" rx="6"/></g><g class="eye"><circle cx="36" cy="62" r="8" fill="#fff"/><circle class="pu" cx="38" cy="63" r="4" fill="#222"/></g><g class="eye"><circle cx="64" cy="62" r="8" fill="#fff"/><circle class="pu" cx="66" cy="63" r="4" fill="#222"/></g><ellipse cx="26" cy="80" rx="6" ry="4" fill="#ff6600" opacity=".7"/><ellipse cx="74" cy="80" rx="6" ry="4" fill="#ff6600" opacity=".7"/><path d="M36 82q14 18 28 0z" fill="#fff" stroke="#2a1408" stroke-width="3" stroke-linejoin="round"/><path d="M50 10q4-12 14-8" stroke="#c62400" stroke-width="5" fill="none" stroke-linecap="round"/><g class="arm"><path d="M84 88Q100 84 104 64" stroke="#2a1408" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M84 88Q100 84 104 64" stroke="#5a2e1b" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="105" cy="58" r="10" fill="#fcc400" stroke="#2a1408" stroke-width="3.5"/><path d="M100 50l-1-7M105 48v-8M110 50l2-7" stroke="#2a1408" stroke-width="4" stroke-linecap="round"/></g><g class="arm2"><path d="M16 88Q4 92 2 106" stroke="#2a1408" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M16 88Q4 92 2 106" stroke="#5a2e1b" stroke-width="7" fill="none" stroke-linecap="round"/></g></svg></template>
+<script src="js/supabase.js"></script>
+<script>
+/* ===== Conexión con Supabase (tu proyecto) ===== */
+const SUPABASE_URL="https://fatplhbnogbtgihjbccr.supabase.co",SUPABASE_KEY="sb_publishable_mPrMgV0Q8KfqNoI66bwJog_ZV4-Sfbz";
+const YAPE_NUM="930508729",WA_NUM="51930508729"; // Yape y WhatsApp de ROSARIO
+let sb=null;try{sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY)}catch(e){console.error('No cargó Supabase',e)}
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* fotos reales (Unsplash). Si alguna no carga, se ve el degradado + emoji de respaldo */
+const U=(id,w=900)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=75&w=${w}`;
+const IM={bar:'1614088685112-0a760b71a3c8',box:'1767510533183-425731f088a7',mug:'1603052875230-416ab3bc0545',assort:'1772984962742-12b59bd478dd',powder:'1770123366817-743776f66d6a',nuts:'1638194645412-1d0b4c53ffed',cookie:'1659055939237-bc2be8be2f14',bars2:'1599599810769-bcde5a160d32',pods:'1573710661345-610f790e1218',beans:'1507576164121-220762647800',pods2:'1602101025912-f4a36c505e28'};
+/* ===== estado y utilidades ===== */
+const db={prods:[],favs:new Set(),orders:[],reps:[],revs:[]};
+let perfil=null,cart={},mode='in',curCat='Todas',rstars=5,loaded=false,loadErr=false;
+const me=()=>perfil?{...perfil,name:perfil.nombre||perfil.email}:null,adm=()=>perfil?.rol==='admin';
+const fecha=d=>new Date(d).toLocaleString('es-PE',{dateStyle:'medium',timeStyle:'short'});
+const cssUrl=u=>u.replace(/['"()\s\\]/g,c=>'%'+c.charCodeAt(0).toString(16).padStart(2,'0'));
+const okGrad=g=>/^[#0-9a-fA-F,\s]+$/.test(g||'')?g:'#5a2e1b,#8a4a2b';
+const normP=r=>({id:r.id,n:r.nombre,d:r.descripcion||'',p:+r.precio,c:r.categoria||'Otros',e:r.emoji||'🍫',g:okGrad(r.gradiente),img:r.img||'',ag:!!r.agotado});
+const itemsTxt=o=>(o.items||[]).map(i=>i.q+'× '+i.n).join(', ');
+const chocoSvg=()=>$('#tpl-choco').innerHTML;
+function msgErr(e){const m=(e&&e.message)||String(e||'');
+if(/Invalid login/i.test(m))return'Correo o contraseña incorrectos';
+if(/already registered|already been registered/i.test(m))return'Ese correo ya existe';
+if(/not confirmed/i.test(m))return'Tu correo aún no está confirmado. Ejecuta el archivo SQL de ROSARIO en Supabase.';
+if(/Failed to fetch|NetworkError|Load failed/i.test(m))return'Sin conexión con la tienda. Revisa tu internet.';
+if(/rate limit/i.test(m))return'Demasiados intentos, espera un momento';
+if(/row-level security|violates/i.test(m))return'No tienes permiso para hacer eso';
+return m||'Ocurrió un error'}
+function empty(t,p,btn=''){return`<div class="empty">${chocoSvg()}<h3 class="pf">${t}</h3><p>${p}</p>${btn}</div>`}
+/* animaciones: se pueden pausar (y respeta "reducir movimiento" del sistema) */
+const calmOn=()=>document.documentElement.classList.contains('calm');
+(()=>{let v=null;try{v=localStorage.getItem('rcalm')}catch(e){}const on=v===null?matchMedia('(prefers-reduced-motion:reduce)').matches:v==='1';document.documentElement.classList.toggle('calm',on)})();
+function calmUI(){const b=$('#calm'),on=calmOn();b.textContent=on?'▶ Animar':'⏸ Pausar';b.setAttribute('aria-pressed',on)}
+
+const money=n=>'S/ '+n.toFixed(2),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safeUrl=u=>/^https?:\/\//i.test(u)?u:'';
+function toast(t){const o=$('#toast');o.textContent=t;o.classList.add('on');clearTimeout(o.t);o.t=setTimeout(()=>o.classList.remove('on'),2600)}
+/* ===== cortina ===== */
+(()=>{const h=$('#ct');h.innerHTML=[...h.textContent].map((c,i)=>`<span style="animation-delay:${.5+i*.1}s">${c}</span>`).join('');
+const c=$('#curtain');['🍫','🌿','✨','☕','🟤','✦'].forEach((e,i)=>{for(let k=0;k<3;k++){const s=document.createElement('span');s.className='cb';s.textContent=e;s.style.cssText=`left:${Math.random()*96}%;animation-duration:${6+Math.random()*7}s;animation-delay:${-Math.random()*10}s;font-size:${1+Math.random()*1.2}rem`;c.append(s)}})})();
+const cu=$('#curtain');let opened=0;
+function openCurtain(){if(opened)return;opened=1;cu.classList.add('open');setTimeout(()=>cu.classList.add('gone'),1900);setTimeout(reveal,900)}
+if(calmOn()){opened=1;cu.classList.add('gone');setTimeout(reveal,100)}else{setTimeout(openCurtain,3600);cu.onclick=openCurtain}
+/* tema */
+const mq=matchMedia('(prefers-color-scheme:dark)');
+function theme(){let t='sistema';try{t=localStorage.getItem('rt')||'sistema'}catch(e){}$('#theme').value=t;document.documentElement.dataset.theme=t==='oscuro'||(t==='sistema'&&mq.matches)?'dark':'light'}
+$('#theme').onchange=e=>{try{localStorage.setItem('rt',e.target.value)}catch(x){}theme()};mq.onchange=theme;theme();
+/* ===== carrusel ===== */
+const S=[{t:'Del cacao de <em>La Convención</em> a tu mesa',s:'Chocolate artesanal con alma cusqueña.',b:'Ver chocolates',e:'🍫',g:'#5a2e1b,#c62400',bg:U(IM.pods,1600),fr:U(IM.bar,700),k:'Cacao de origen'},
+{t:'Bombones que <em>enamoran</em>',s:'Perfectos para regalar en cualquier ocasión.',b:'Pedir bombones',e:'🎁',g:'#c62400,#ff6600',bg:U(IM.box,1600),fr:U(IM.assort,700),k:'Para regalar'},
+{t:'Tu taza de chocolate <em>caliente</em>',s:'Cacao puro para las noches frías de la sierra.',b:'Ver bebidas',e:'☕',g:'#3b1f14,#8a4a2b',bg:U(IM.mug,1600),fr:U(IM.powder,700),k:'Noches de sierra'},
+{t:'Dulce con sabor <em>andino</em>',s:'Barras con quinua y chocotejas hechas con cariño.',b:'Ver dulces',e:'🌾',g:'#8a4a2b,#e0a000',bg:U(IM.beans,1600),fr:U(IM.nuts,700),k:'Tradición andina'}];
+const car=$('#car');
+const sparks=Array.from({length:22},()=>`<i style="--s:${3+Math.random()*7}px;--x:${Math.random()*100}%;--t:${6+Math.random()*6}s;--dl:${-Math.random()*9}s;--dx:${(Math.random()-.5)*160}px"></i>`).join('');
+car.innerHTML=S.map(x=>`<div class="sl"><div class="bgi" style="background-image:url('${x.bg}'),linear-gradient(120deg,${x.g})"></div><div class="ov"></div><div class="tx"><span class="kick">✦ ${x.k}</span><h2>${x.t}</h2><p>${x.s}</p><button class="btn gold" data-go="cat">${x.b}</button></div><div class="fr" style="background-image:url('${x.fr}'),linear-gradient(135deg,${x.g})"><span class="em">${x.e}</span></div></div>`).join('')+'<div class="sp">'+sparks+'</div><span class="fl" style="right:30%;top:12%;--t:4s;--r:18deg">🫘</span><span class="fl" style="right:5%;bottom:18%;--t:5s;--r:-20deg">🍫</span><span class="fl" style="right:42%;bottom:10%;--t:3.6s;--r:14deg">✨</span><button class="ar" id="pv" aria-label="Anterior">‹</button><button class="ar" id="nx" aria-label="Siguiente">›</button><div id="dots">'+S.map((_,i)=>'<i data-i="'+i+'"></i>').join('')+'</div><div id="prog"></div>';
+let ci=-1,ct;
+function show(i){const sl=$$('.sl'),d=$$('#dots i');i=(i+S.length)%S.length;sl.forEach((s,k)=>{s.classList.remove('out');if(k===ci)s.classList.add('out');s.classList.toggle('on',k===i)});
+d.forEach((x,k)=>x.classList.toggle('on',k===i));ci=i;const p=$('#prog');p.classList.remove('run');p.style.width=0;void p.offsetWidth;p.style.width='';p.classList.add('run');clearTimeout(ct);if(!calmOn())ct=setTimeout(()=>show(ci+1),5600)}
+$('#pv').onclick=()=>show(ci-1);$('#nx').onclick=()=>show(ci+1);$$('#dots i').forEach(d=>d.onclick=()=>show(+d.dataset.i));show(0);
+car.onmouseenter=()=>{clearTimeout(ct);$('#prog').style.animationPlayState='paused'};car.onmouseleave=()=>show(ci);
+/* marquesina y fotos fijas */
+const mt=['Cacao de La Convención','Hecho con cariño','Quillabamba · Cusco','Pequeños lotes','Sabor andino'];
+$('#mqi').innerHTML=[...mt,...mt,...mt,...mt].map(t=>`<span>✦ ${t}</span>`).join('');
+$('#arch').style.backgroundImage=`url('${U(IM.pods2,900)}')`;
+$('#bnbg').style.backgroundImage=`url('${U(IM.beans,1600)}')`;
+/* =====================================================================
+   TIENDA: datos desde Supabase, catálogo, pagos, pedidos, reseñas, admin
+   ===================================================================== */
+/* ---- carga de datos ---- */
+async function loadProds(){const r=await sb.from('productos').select('*').order('id');if(r.error){loadErr=true;console.error(r.error);return}loadErr=false;db.prods=r.data.map(normP)}
+async function loadFavs(){db.favs=new Set();if(!perfil)return;const r=await sb.from('favoritos').select('producto_id');if(!r.error)db.favs=new Set(r.data.map(x=>x.producto_id))}
+async function loadOrders(){db.orders=[];if(!perfil)return;const r=await sb.from('pedidos').select('*').order('id',{ascending:false});if(!r.error)db.orders=r.data}
+async function loadReps(){db.reps=[];if(!perfil)return;const r=await sb.from('reportes').select('*').order('id',{ascending:false});if(!r.error)db.reps=r.data}
+async function loadRevs(){const r=await sb.from('resenas').select('*').order('creado',{ascending:false}).limit(24);if(!r.error)db.revs=r.data}
+async function setUser(u){
+ const r=await sb.from('perfiles').select('*').eq('id',u.id).maybeSingle();
+ const correoAdmin=(u.email||'').trim().toLowerCase()==='lareyccolomita@gmail.com';
+ const base=r.data||{id:u.id,email:u.email,nombre:(u.user_metadata&&u.user_metadata.name)||u.email.split('@')[0],rol:'cliente'};
+ // Reconocer la cuenta administradora aunque la lectura del perfil no devuelva el rol.
+ // Los permisos reales de la base de datos siguen protegidos por RLS en Supabase.
+ perfil={...base,id:u.id,email:u.email,rol:correoAdmin?'admin':(base.rol||'cliente')};
+ await Promise.all([loadFavs(),loadOrders(),loadReps()])
+}
+async function refreshData(){if(!perfil||!sb)return;await Promise.all([loadOrders(),loadReps(),loadProds(),loadRevs()]);render()}
+
+/* ---- vistas ---- */
+function go(v){if(['ped','rep'].includes(v)&&!me()){toast('Primero ingresa 🙂');v='auth'}if(v==='adm'&&!adm())return;
+$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.go===v));
+scrollTo({top:0,behavior:calmOn()?'auto':'smooth'});render();setTimeout(reveal,60);
+if(v==='auth'&&window.chHello)chHello();
+if(['ped','rep','adm'].includes(v))refreshData()}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go]');if(t){closeModal();go(t.dataset.go)}
+const s=e.target.closest('[data-sc]');if(s){go('home');setTimeout(()=>{const el=document.getElementById(s.dataset.sc);if(el)el.scrollIntoView({behavior:calmOn()?'auto':'smooth',block:'start'})},150)}});
+
+/* ---- ventana emergente ---- */
+const mEl=$('#modal'),mBox=$('#mbox');
+function modal(html,cls=''){mBox.className='mbox '+cls;mBox.innerHTML='<button class="mx btn sm sec" data-mx aria-label="Cerrar">✕</button>'+html;mEl.classList.add('on');document.body.style.overflow='hidden';mBox.scrollTop=0}
+function closeModal(){mEl.classList.remove('on');document.body.style.overflow='';mBox.innerHTML=''}
+mEl.addEventListener('click',e=>{if(e.target===mEl||e.target.closest('[data-mx]'))closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mEl.classList.contains('on'))closeModal()});
+
+/* ---- imágenes: se reducen antes de subirlas ---- */
+function resizeImg(file,max=1000,q=.82){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();
+im.onload=()=>{let w=im.width,h=im.height;const s=Math.min(1,max/Math.max(w,h));w=Math.round(w*s);h=Math.round(h*s);
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(im,0,0,w,h);
+c.toBlob(b=>{URL.revokeObjectURL(u);b?ok(b):no(new Error('No se pudo procesar la imagen'))},'image/jpeg',q)};
+im.onerror=()=>{URL.revokeObjectURL(u);no(new Error('Esa imagen no se pudo leer. Prueba con JPG o PNG.'))};im.src=u})}
+const okImg=(f,mb)=>f&&f.type.startsWith('image/')&&f.size<=mb*1e6;
+async function uploadProdImg(f){if(!okImg(f,10))throw new Error('Solo imágenes de hasta 10 MB');
+const blob=await resizeImg(f,900,.82),path='p/'+Date.now()+'-'+Math.random().toString(36).slice(2,7)+'.jpg';
+const up=await sb.storage.from('productos').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+return sb.storage.from('productos').getPublicUrl(path).data.publicUrl}
+
+/* ---- confeti ---- */
+function confetti(){if(calmOn())return;const c=$('#confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+const cols=['#fcc400','#ff6600','#c62400','#5a2e1b','#fff1dc','#e8174b'];
+const ps=Array.from({length:150},()=>({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*13-3,s:5+Math.random()*7,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:cols[Math.random()*cols.length|0]}));
+let f=0;(function a(){x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.vy+=.35;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/3,p.s,p.s*.6);x.restore()});
+if(++f<170)requestAnimationFrame(a);else x.clearRect(0,0,c.width,c.height)})()}
+
+/* ---- catálogo ---- */
+const card=(p,i)=>{const img=safeUrl(p.img||''),fv=db.favs.has(p.id);
+return`<div class="card" tabindex="0" style="--i:${i}" data-p="${p.id}"><div class="ph${p.ag?' ag':''}" data-open="${p.id}" style="background:linear-gradient(135deg,${p.g})">${esc(p.e)}${img?`<img src="${esc(img)}" alt="${esc(p.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}<span class="tag">${esc(p.c)}</span><button class="hrt" data-fav="${p.id}" aria-label="${fv?'Quitar de favoritos':'Guardar en favoritos'}" aria-pressed="${fv}">${fv?'❤️':'🤍'}</button><span class="pb">${money(p.p)}</span>${p.ag?'<span class="ag-t">AGOTADO</span>':''}</div><div class="b"><h3 data-open="${p.id}">${esc(p.n)}</h3><small>${esc(p.d||'')}</small><button class="btn sm" data-add="${p.id}"${p.ag?' disabled':''}>${p.ag?'Agotado':'Agregar al pedido'}</button></div></div>`};
+function renderChips(){const cats=['Todas',...new Set(db.prods.map(p=>p.c))];if(me())cats.push('❤ Favoritos');if(!cats.includes(curCat))curCat='Todas';
+$('#fil').innerHTML=cats.map(c=>`<button class="${c===curCat?'on':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join('')}
+function renderGrid(){const q=nz($('#q').value||''),o=$('#ord').value,g=$('#grid');
+let l=db.prods.filter(p=>(curCat==='Todas'||(curCat==='❤ Favoritos'?db.favs.has(p.id):p.c===curCat))&&(!q||nz(p.n+' '+p.c+' '+p.d).includes(q)));
+if(o==='pa')l.sort((a,b)=>a.p-b.p);else if(o==='pd')l.sort((a,b)=>b.p-a.p);else if(o==='az')l.sort((a,b)=>a.n.localeCompare(b.n,'es'));
+const wide=h=>`<div style="grid-column:1/-1">${h}</div>`;
+g.innerHTML=!loaded?wide('<div class="empty">Cargando chocolates… 🍫</div>'):loadErr?wide(empty('No pudimos cargar el catálogo','Revisa tu conexión e inténtalo otra vez.','<button class="btn" onclick="location.reload()">Reintentar</button>')):
+l.length?l.map(card).join(''):wide(curCat==='❤ Favoritos'&&!q?empty('Aún no tienes favoritos','Toca el 🤍 de un chocolate para guardarlo aquí.'):empty('No encontramos ese chocolate','Prueba con otra palabra o cambia la categoría.'));
+clearTimeout(renderGrid.t);renderGrid.t=setTimeout(()=>{g.classList.add('nocin');$('#fav').classList.add('nocin')},900)}
+$('#q').oninput=renderGrid;$('#ord').onchange=renderGrid;
+
+function openProd(id){const p=db.prods.find(x=>x.id==id);if(!p)return;const im=safeUrl(p.img||''),fv=db.favs.has(p.id);let q=1;
+const wp=`https://wa.me/${WA_NUM}?text=${encodeURIComponent('Hola ROSARIO 🍫, quisiera preguntar por: '+p.n)}`;
+modal(`<div class="pd"><div class="big" style="background-image:${im?`url('${cssUrl(im)}'),`:''}linear-gradient(135deg,${p.g})">${im?'':esc(p.e)}${p.ag?'<span class="ag-t">AGOTADO</span>':''}</div><div><span class="tag" style="background:var(--bg2)">${esc(p.c)}</span><h2 class="pf" style="margin:.5rem 0 .2rem">${esc(p.n)}</h2><div class="ui" style="font-size:1.6rem;font-weight:700;color:var(--red)">${money(p.p)}</div><p style="margin:.8rem 0;color:var(--mut)">${esc(p.d||'Chocolate artesanal ROSARIO, hecho con cacao de La Convención.')}</p>${p.ag?'<p><b>Producto agotado por ahora.</b></p>':'<div class="qty"><button id="dq1" aria-label="Menos">−</button><b id="dqn">1</b><button id="dq2" aria-label="Más">+</button></div>'}<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem">${p.ag?'':'<button class="btn gold" id="dadd">Agregar al pedido</button>'}<button class="btn sec" id="dfav">${fv?'❤️ En favoritos':'🤍 Favorito'}</button></div><p style="margin-top:.9rem"><a href="${wp}" target="_blank" rel="noopener" style="color:var(--red)">💬 Preguntar por WhatsApp</a></p></div></div>`,'wide');
+if(!p.ag){$('#dq1').onclick=()=>{q=Math.max(1,q-1);$('#dqn').textContent=q};$('#dq2').onclick=()=>{q=Math.min(50,q+1);$('#dqn').textContent=q};$('#dadd').onclick=()=>{addToCart(p.id,q);closeModal()}}
+$('#dfav').onclick=async()=>{await toggleFav(p.id);if(perfil)$('#dfav').textContent=db.favs.has(p.id)?'❤️ En favoritos':'🤍 Favorito'}}
+async function toggleFav(id){if(!perfil){closeModal();toast('Ingresa para guardar favoritos 🤍');return go('auth')}
+const on=db.favs.has(id);on?db.favs.delete(id):db.favs.add(id);render();
+const r=on?await sb.from('favoritos').delete().match({user_id:perfil.id,producto_id:id}):await sb.from('favoritos').insert({user_id:perfil.id,producto_id:id});
+if(r.error){on?db.favs.add(id):db.favs.delete(id);render();toast(msgErr(r.error))}}
+
+/* ---- pedido (carrito) ---- */
+function addToCart(id,q=1){const p=db.prods.find(x=>x.id==id);if(!p)return;if(p.ag)return toast('Ese producto está agotado');
+cart[id]=Math.min(50,(cart[id]||0)+q);toast('Agregado al pedido ✅');upd();const b=$('#cartb');b.classList.remove('bump');void b.offsetWidth;b.classList.add('bump')}
+function cartInfo(){let tot=0;const lines=[];for(const[id,q]of Object.entries(cart)){const p=db.prods.find(x=>x.id==id);if(!p||p.ag){delete cart[id];continue}tot+=p.p*q;lines.push({p,q})}return{lines,tot}}
+const waLink=(lines,tot)=>{const t=lines.length?`Hola ROSARIO 🍫, quiero hacer este pedido:\n${lines.map(({p,q})=>`• ${q}× ${p.n} — ${money(p.p*q)}`).join('\n')}\nTotal: ${money(tot)}${perfil?'\nNombre: '+perfil.nombre:''}\n¿Me confirman disponibilidad y entrega?`:'Hola ROSARIO 🍫, quisiera información de sus chocolates.';return`https://wa.me/${WA_NUM}?text=${encodeURIComponent(t)}`};
+function upd(){const{lines,tot}=cartInfo();
+$('#items').innerHTML=lines.map(({p,q})=>{const im=safeUrl(p.img||'');return`<div class="li"><span class="th" style="${im?`background-image:url('${cssUrl(im)}')`:''}">${im?'':esc(p.e)}</span><b>${esc(p.n)}<br><small>${money(p.p)}</small></b><span class="q"><button data-q="${p.id}:-1" aria-label="Menos">−</button> ${q} <button data-q="${p.id}:1" aria-label="Más">+</button></span></div>`}).join('')||'<p>Tu pedido está vacío.</p>';
+$('#tot').textContent='Total: '+money(tot);const n=lines.reduce((a,x)=>a+x.q,0);$('#cnt').textContent=n;$('#cnt').style.display=n?'grid':'none';$('#wab').href=waLink(lines,tot)}
+const drawerOpen=o=>{$('#drawer').classList.toggle('on',o);$('#veil').classList.toggle('on',o)};
+$('#cartb').onclick=()=>drawerOpen(true);$('#cx').onclick=()=>drawerOpen(false);$('#veil').onclick=()=>drawerOpen(false);
+
+/* ---- confirmar y pagar ---- */
+$('#conf').onclick=()=>{const{lines,tot}=cartInfo();if(!lines.length)return toast('Agrega productos primero');
+if(!me()){drawerOpen(false);toast('Ingresa para confirmar tu pedido 🍫');return go('auth')}
+drawerOpen(false);
+modal(`<h2 class="pf">Confirmar pedido</h2>${lines.map(({p,q})=>`<div class="li"><b>${q}× ${esc(p.n)}</b><span>${money(p.p*q)}</span></div>`).join('')}<h3 style="margin:.8rem 0">Total: ${money(tot)}</h3><p style="margin-bottom:.5rem"><b>¿Cómo quieres pagar?</b></p><div class="pm"><button id="pm-y"><span>📱</span><b>Yape (QR)</b><small>Paga y sube tu comprobante</small></button><button id="pm-t"><span>💳</span><b>Tarjeta</b><small>Débito o crédito</small></button></div><p class="note">¿Prefieres escribirnos? <a href="${waLink(lines,tot)}" target="_blank" rel="noopener" style="color:var(--red)">Pedir por WhatsApp</a></p>`);
+$('#pm-y').onclick=payYape;$('#pm-t').onclick=()=>showCard(tot)};
+async function payYape(){const{lines}=cartInfo();if(!lines.length)return closeModal();
+const b=$('#pm-y')||$('#cc_yape');if(b)b.disabled=true;
+try{const r=await sb.rpc('crear_pedido',{p_items:lines.map(({p,q})=>({id:p.id,q})),p_metodo:'yape'});if(r.error)throw r.error;
+cart={};upd();await loadOrders();render();confetti();showYape(r.data)}catch(e){toast(msgErr(e));if(b)b.disabled=false}}
+function showYape(o){const num=YAPE_NUM.replace(/(\d{3})(\d{3})(\d{3})/,'$1 $2 $3');
+modal(`<h2 class="pf">Paga con Yape 📱</h2><p style="color:var(--mut)">Pedido <b>#${o.id}</b> · ${esc(itemsTxt(o))}</p><div class="ypay"><div class="yamt">${money(+o.total)}</div><img class="qr" src="img/yape-qr.png" alt="Código QR de Yape de ROSARIO"><p>Escanea el QR desde tu app de Yape<br>o yapea al número:</p><div class="ynum"><b>${num}</b><button class="btn sm sec" id="ycp">Copiar</button></div></div><label for="vf"><b>Cuando pagues, sube la captura de tu comprobante</b></label><input type="file" id="vf" accept="image/*"><img id="vp" class="vpv" alt="Vista previa" hidden><button class="btn gold" id="vs" style="width:100%">Enviar comprobante</button><button class="btn sec sm" id="vl" style="width:100%;margin-top:.6rem">Lo subo después</button><p class="note">Lo encuentras en “Mis pedidos” cuando quieras.</p>`);
+$('#ycp').onclick=async()=>{try{await navigator.clipboard.writeText(YAPE_NUM);toast('Número copiado 📋')}catch(e){toast('Número: '+YAPE_NUM)}};
+$('#vf').onchange=e=>{const f=e.target.files[0],v=$('#vp');if(f&&f.type.startsWith('image/')){v.src=URL.createObjectURL(f);v.hidden=false}else v.hidden=true};
+$('#vs').onclick=()=>sendVoucher(o,$('#vf').files[0]);
+$('#vl').onclick=()=>{closeModal();go('ped')}}
+async function sendVoucher(o,f){if(!f)return toast('Elige la captura de tu comprobante');if(!okImg(f,8))return toast('Solo imágenes de hasta 8 MB');
+const b=$('#vs');b.disabled=true;b.textContent='Enviando…';
+try{const blob=await resizeImg(f,1200,.82),path=perfil.id+'/'+o.id+'-'+Date.now()+'.jpg';
+const up=await sb.storage.from('comprobantes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error;
+const r=await sb.rpc('adjuntar_comprobante',{p_id:o.id,p_path:path});if(r.error)throw r.error;
+await loadOrders();render();
+modal(`<div class="empty"><div style="font-size:3.5rem">🎉</div><h2 class="pf" style="padding:0">¡Recibimos tu comprobante!</h2><p>Pedido <b>#${o.id}</b>. Revisaremos tu pago y te avisaremos aquí mismo cuando cambie de estado.</p>${tl('comprobante enviado')}<button class="btn gold" data-go="ped" style="margin-top:.6rem">Ver mis pedidos</button></div>`);confetti()}
+catch(e){toast(msgErr(e));b.disabled=false;b.textContent='Enviar comprobante'}}
+/* Tarjeta: el proceso termina aquí (solo la pantalla de datos, no se cobra ni se guarda nada) */
+function showCard(tot){modal(`<h2 class="pf">Pago con tarjeta 💳</h2><div class="cc"><small>ROSARIO · Tarjeta</small><div class="num" id="cc_pn">•••• •••• •••• ••••</div><div style="display:flex;justify-content:space-between"><span id="cc_pm">NOMBRE APELLIDO</span><span id="cc_pd">MM/AA</span></div></div>
+<label for="cc_nom">Nombre en la tarjeta</label><input id="cc_nom" autocomplete="cc-name" placeholder="Como aparece en la tarjeta"><label for="cc_num">Número de tarjeta</label><input id="cc_num" inputmode="numeric" autocomplete="cc-number" maxlength="19" placeholder="1234 5678 9012 3456">
+<div class="row2"><div><label for="cc_exp">Vence</label><input id="cc_exp" inputmode="numeric" autocomplete="cc-exp" maxlength="5" placeholder="MM/AA"></div><div><label for="cc_cvv">CVV</label><input id="cc_cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" placeholder="•••"></div></div>
+<button class="btn gold" id="cc_go" style="width:100%">Pagar ${money(tot)}</button><p class="note">🎓 Pantalla de demostración: no se cobra nada ni se guarda ningún dato de tu tarjeta.</p>`);
+const n=$('#cc_num'),x=$('#cc_exp'),m=$('#cc_nom');
+n.oninput=()=>{n.value=n.value.replace(/\D/g,'').slice(0,16).replace(/(.{4})/g,'$1 ').trim();$('#cc_pn').textContent=n.value||'•••• •••• •••• ••••'};
+x.oninput=()=>{let v=x.value.replace(/\D/g,'').slice(0,4);if(v.length>2)v=v.slice(0,2)+'/'+v.slice(2);x.value=v;$('#cc_pd').textContent=v||'MM/AA'};
+m.oninput=()=>$('#cc_pm').textContent=(m.value||'NOMBRE APELLIDO').toUpperCase();
+$('#cc_go').onclick=()=>{const num=n.value.replace(/\D/g,''),ex=x.value,cv=$('#cc_cvv').value;
+if(m.value.trim().length<3)return toast('Escribe el nombre de la tarjeta');if(num.length<13)return toast('Revisa el número de tarjeta');
+if(!/^(0[1-9]|1[0-2])\/\d{2}$/.test(ex))return toast('Fecha de vencimiento: MM/AA');if(cv.length<3)return toast('Revisa el CVV');
+[m,n,x,$('#cc_cvv')].forEach(i=>i.value='');
+modal(`<div class="empty"><div style="font-size:3.5rem">💳</div><h2 class="pf" style="padding:0">Aquí termina la demostración</h2><p>Esta pantalla solo muestra el formulario de tarjeta: no se realizó ningún cobro y no se guardó ningún dato.</p><p>Para completar tu compra puedes pagar con <b>Yape</b> y subir tu comprobante.</p><button class="btn gold" id="cc_yape">📱 Pagar con Yape</button> <button class="btn sec" data-mx>Cerrar</button></div>`);
+$('#cc_yape').onclick=payYape}}
+
+/* ---- pedidos del cliente ---- */
+const EST=['pendiente','comprobante enviado','pagado','entregado'],ICO=['🕒','🧾','✅','📦'],LBL=['Pendiente','Comprobante','Pagado','Entregado'];
+function tl(est){if(est==='cancelado')return'<p style="margin:.6rem 0"><span class="st" style="background:var(--red);color:#fff">Pedido cancelado</span></p>';
+const i=Math.max(0,EST.indexOf(est));return`<div class="tl" style="--pg:${i/(EST.length-1)*100}%">${EST.map((s,k)=>`<div class="tp ${k<=i?'done':''} ${k===i&&i<3?'now':''}"><div class="dt">${ICO[k]}</div>${LBL[k]}</div>`).join('')}</div>`}
+function orderCard(o){const pend=o.estado==='pendiente',cmp=o.estado==='comprobante enviado';
+return`<div class="oc"><div class="och"><b>Pedido #${o.id}</b><small>${fecha(o.creado)}</small><span class="st">${esc(o.metodo)}</span><b style="margin-left:auto">${money(+o.total)}</b></div><p class="oit">${esc(itemsTxt(o))}</p>${tl(o.estado)}<div class="oac">${pend?`<button class="btn sm" data-yape="${o.id}">📱 Pagar con Yape / subir comprobante</button><button class="btn sm sec" data-can="${o.id}">Cancelar</button>`:''}${cmp?`<span class="st">📎 Comprobante enviado, en revisión</span><button class="btn sm sec" data-yape="${o.id}">Cambiar comprobante</button>`:''}<button class="btn sm sec" data-print="${o.id}">🖨️ Descargar PDF</button></div></div>`}
+function renderMine(){const mo=db.orders.filter(o=>o.user_id===perfil?.id);
+$('#mine').innerHTML=mo.length?mo.map(orderCard).join(''):empty('Aún no tienes pedidos','Cuando hagas tu primer pedido lo verás aquí, paso a paso.','<button class="btn gold" data-go="cat">Ver catálogo</button>');
+$('#rpo').innerHTML=mo.map(o=>`<option value="${o.id}">#${o.id} · ${esc(itemsTxt(o).slice(0,30))}</option>`).join('')||'<option value="">(sin pedidos)</option>'}
+function renderReports(){$('#myrep').innerHTML=db.reps.filter(r=>r.user_id===perfil?.id).map(r=>`<p>Pedido #${r.pedido_id??'—'}: ${esc(r.descripcion)} — <span class="st">${esc(r.estado)}</span> ${r.foto?'📷':''}</p>`).join('')||'<p>Sin reportes.</p>'}
+function printOrder(o){const w=window.open('','_blank');if(!w)return toast('Permite las ventanas emergentes para descargar el PDF');
+const logo=new URL('logo.png',location.href).href;
+w.document.write(`<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Pedido #${o.id} · ROSARIO</title><style>body{font-family:Arial,sans-serif;color:#3b1f14;max-width:720px;margin:2rem auto;padding:0 1rem}h1{color:#c62400;margin:.2rem 0}header{display:flex;align-items:center;gap:1rem;border-bottom:4px solid #fcc400;padding-bottom:.8rem}img{height:64px}table{width:100%;border-collapse:collapse;margin-top:1rem}th,td{padding:.5rem;border-bottom:1px solid #ecd6b6;text-align:left}td.r,th.r{text-align:right}.t{font-size:1.3rem;font-weight:bold;text-align:right;margin-top:1rem}small{color:#7a5a48}@media print{button{display:none}}</style></head><body><header><img src="${esc(logo)}" alt=""><div><h1>ROSARIO Chocolates</h1><small>Quillabamba, La Convención · Cusco · Yape/WhatsApp ${YAPE_NUM}</small></div></header>
+<h2>Pedido #${o.id}</h2><p>Fecha: ${esc(fecha(o.creado))}<br>Cliente: ${esc(o.nombre||'')} ${o.email?'('+esc(o.email)+')':''}<br>Método de pago: ${esc(o.metodo)}<br>Estado: <b>${esc(o.estado)}</b></p>
+<table><tr><th>Producto</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Subtotal</th></tr>${(o.items||[]).map(i=>`<tr><td>${esc(i.n)}</td><td class="r">${+i.q}</td><td class="r">${money(+i.p)}</td><td class="r">${money(+i.p*+i.q)}</td></tr>`).join('')}</table>
+<p class="t">Total: ${money(+o.total)}</p><p><small>Gracias por tu compra 🍫 — Para guardar como PDF elige “Guardar como PDF” en la ventana de impresión.</small></p><button onclick="print()">Imprimir / Guardar PDF</button></body></html>`);
+w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch(e){}},500)}
+
+/* ---- reseñas ---- */
+const hasPaid=()=>db.orders.some(o=>o.user_id===perfil?.id&&['pagado','entregado'].includes(o.estado));
+function renderRevs(){const l=db.revs;
+$('#revs').innerHTML=l.length?'<div class="rvs">'+l.map(r=>`<div class="rvc"><div class="str">${'★'.repeat(r.estrellas)}${'☆'.repeat(5-r.estrellas)}</div><p>“${esc(r.texto)}”</p><small><b>${esc(r.nombre)}</b> · ${new Date(r.creado).toLocaleDateString('es-PE')}</small>${adm()?` <button class="btn sm sec" data-rdel="${r.id}">Quitar</button>`:''}</div>`).join('')+'</div>':empty('Aún no hay reseñas','Sé la primera persona en contarnos cómo te fue con ROSARIO 🍫');
+const f=$('#revform'),mine=perfil&&db.revs.find(r=>r.user_id===perfil.id),key=!perfil?'out':hasPaid()?'form'+(mine?mine.id:0):'wait';
+if(f.dataset.k===key)return;f.dataset.k=key;
+if(key==='out')f.innerHTML='<p style="text-align:center">Ingresa para dejar tu reseña.</p><p style="text-align:center"><button class="btn sm" data-go="auth">Ingresar</button></p>';
+else if(key==='wait')f.innerHTML='<p style="text-align:center">Podrás dejar tu reseña cuando tu pedido esté <b>pagado</b> o <b>entregado</b> 🍫</p>';
+else{rstars=mine?mine.estrellas:5;f.innerHTML=`<h3 class="pf" style="text-align:center">${mine?'Edita tu reseña':'Cuéntanos tu experiencia'}</h3><div id="rstars" role="group" aria-label="Estrellas">${[1,2,3,4,5].map(n=>`<button data-star="${n}" class="${n<=rstars?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</div><textarea id="rtx" rows="3" maxlength="400" placeholder="¿Qué tal estuvieron tus chocolates?">${mine?esc(mine.texto):''}</textarea><button class="btn" id="rsend">Publicar reseña</button>`;
+$('#rsend').onclick=async()=>{const t=$('#rtx').value.trim();if(t.length<3)return toast('Escribe un comentario corto');
+const r=await sb.from('resenas').upsert({user_id:perfil.id,nombre:perfil.nombre,estrellas:rstars,texto:t},{onConflict:'user_id'});
+if(r.error)return toast(msgErr(r.error));await loadRevs();f.dataset.k='';render();toast('¡Gracias por tu reseña! 💛')}}}
+
+/* ---- panel del administrador ---- */
+const paidO=o=>['pagado','entregado'].includes(o.estado);
+function renderAdmin(){const now=new Date(),same=(a,b)=>new Date(a).toDateString()===b.toDateString();
+const hoyV=db.orders.filter(o=>paidO(o)&&same(o.creado,now)).reduce((a,o)=>a+ +o.total,0),
+pend=db.orders.filter(o=>['pendiente','comprobante enviado'].includes(o.estado)).length,
+tot=db.orders.filter(paidO).reduce((a,o)=>a+ +o.total,0),cnt={};
+db.orders.filter(o=>o.estado!=='cancelado').forEach(o=>(o.items||[]).forEach(i=>cnt[i.n]=(cnt[i.n]||0)+ +i.q));
+const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+$('#stats').innerHTML=[['💰','Ventas de hoy',money(hoyV)],['⏳','Pedidos por revisar',pend],['🏆','Producto más pedido',top?esc(top[0])+' ('+top[1]+')':'—'],['📈','Total vendido',money(tot)]].map(s=>`<div class="stat"><small>${s[0]} ${s[1]}</small><b>${s[2]}</b></div>`).join('');
+const days=[...Array(7)].map((_,k)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+k);return d}),
+sums=days.map(d=>db.orders.filter(o=>paidO(o)&&same(o.creado,d)).reduce((a,o)=>a+ +o.total,0)),mx=Math.max(...sums,1);
+$('#bars').innerHTML=days.map((d,k)=>`<div title="${money(sums[k])}"><small>${sums[k]?money(sums[k]).replace('S/ ','S/'):''}</small><i style="height:${Math.max(3,Math.round(sums[k]/mx*110))}px"></i><small>${d.toLocaleDateString('es-PE',{weekday:'short'})}</small></div>`).join('');
+$('#alist').innerHTML='<div style="overflow-x:auto"><table>'+db.prods.map(p=>{const im=safeUrl(p.img||'');return`<tr><td><span class="pth" style="${im?`background-image:url('${cssUrl(im)}')`:''}">${im?'':esc(p.e)}</span></td><td>${esc(p.n)}${p.ag?' <span class="st" style="background:var(--red);color:#fff">agotado</span>':''}</td><td>${money(p.p)}</td><td style="white-space:nowrap"><button class="btn sm sec" data-pedit="${p.id}">Editar</button> <button class="btn sm sec" data-pag="${p.id}">${p.ag?'Marcar disponible':'Marcar agotado'}</button> <button class="btn sm sec" data-pdel="${p.id}">Eliminar</button></td></tr>`}).join('')+'</table></div>';
+$('#aord').innerHTML=db.orders.length?'<table style="min-width:640px"><tr><th>Pedido</th><th>Cliente</th><th>Detalle</th><th>Total</th><th>Comprobante</th><th>Estado</th><th></th></tr>'+db.orders.map(o=>`<tr><td>#${o.id}<br><small>${fecha(o.creado)}</small></td><td>${esc(o.nombre||'')}<br><small>${esc(o.email||'')}</small></td><td><small>${esc(itemsTxt(o))}</small></td><td>${money(+o.total)}<br><small>${esc(o.metodo)}</small></td><td>${o.comprobante?`<button class="btn sm sec" data-vc="${esc(o.comprobante)}">📎 Ver</button>`:'<small>sin comprobante</small>'}</td><td><select data-es="${o.id}" style="margin:0">${[...EST,'cancelado'].map(s=>`<option ${s===o.estado?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="btn sm sec" data-print="${o.id}">🖨️ PDF</button></td></tr>`).join('')+'</table>':empty('Aún no hay pedidos','Cuando un cliente haga un pedido aparecerá aquí.');
+$('#arep').innerHTML=db.reps.length?db.reps.map(r=>`<p>#${r.pedido_id??'—'} · ${esc(r.email||'')}: ${esc(r.descripcion)} ${r.foto?`<button class="btn sm sec" data-vc="${esc(r.foto)}">📷 Ver foto</button>`:''} <span class="st">${esc(r.estado)}</span> ${r.estado==='abierto'?`<button class="btn sm" data-rs="${r.id}">Marcar resuelto</button>`:''}</p>`).join(''):'Sin reportes.'}
+async function viewFile(path){const r=await sb.storage.from('comprobantes').createSignedUrl(path,300);if(r.error)return toast(msgErr(r.error));
+modal(`<h2 class="pf">Imagen enviada</h2><img src="${esc(r.data.signedUrl)}" alt="Imagen enviada por el cliente" style="max-width:100%;border-radius:14px">`)}
+function editProd(id){const p=db.prods.find(x=>x.id==id);if(!p)return;
+modal(`<h2 class="pf">Editar producto</h2><label for="e_n">Nombre</label><input id="e_n" value="${esc(p.n)}"><label for="e_p">Precio S/</label><input id="e_p" type="number" step="0.01" value="${p.p}"><label for="e_c">Categoría</label><input id="e_c" value="${esc(p.c)}"><label for="e_e">Emoji</label><input id="e_e" value="${esc(p.e)}" maxlength="4"><label for="e_d">Descripción</label><textarea id="e_d" rows="2">${esc(p.d)}</textarea><label for="e_f">Cambiar foto (desde tu celular o PC)</label><input type="file" id="e_f" accept="image/*"><button class="btn gold" id="e_s" style="width:100%">Guardar cambios</button>`);
+$('#e_s').onclick=async()=>{const n=$('#e_n').value.trim(),pr=parseFloat($('#e_p').value);if(!n||!(pr>0))return toast('Completa nombre y precio');const b=$('#e_s');b.disabled=true;
+try{const u={nombre:n,precio:pr,categoria:$('#e_c').value.trim()||'Otros',emoji:$('#e_e').value.trim()||'🍫',descripcion:$('#e_d').value.trim()};const f=$('#e_f').files[0];if(f)u.img=await uploadProdImg(f);
+const r=await sb.from('productos').update(u).eq('id',id);if(r.error)throw r.error;await loadProds();render();closeModal();toast('Producto actualizado ✅')}catch(e){toast(msgErr(e));b.disabled=false}}}
+
+/* ---- clics y cambios de toda la página ---- */
+document.addEventListener('click',async e=>{const t=e.target,d=a=>t.closest('['+a+']')?.getAttribute(a);let v;
+if(v=d('data-cat')){curCat=v;$('#grid').classList.remove('nocin');renderChips();renderGrid()}
+else if(v=d('data-fav'))toggleFav(+v);
+else if(v=d('data-open'))openProd(+v);
+else if(v=d('data-add'))addToCart(+v,1);
+else if(v=d('data-q')){const[i,n]=v.split(':');cart[i]=(cart[i]||0)+ +n;if(cart[i]<=0)delete cart[i];upd()}
+else if(v=d('data-star')){rstars=+v;$$('#rstars button').forEach(b=>b.classList.toggle('on',+b.dataset.star<=rstars))}
+else if(v=d('data-yape')){const o=db.orders.find(x=>x.id==v);if(o)showYape(o)}
+else if(v=d('data-can')){if(!confirm('¿Cancelar este pedido?'))return;const r=await sb.rpc('cancelar_pedido',{p_id:+v});if(r.error)return toast(msgErr(r.error));await loadOrders();render();toast('Pedido cancelado')}
+else if(v=d('data-print')){const o=db.orders.find(x=>x.id==v);if(o)printOrder(o)}
+else if(v=d('data-vc'))viewFile(v);
+else if(v=d('data-pedit'))editProd(v);
+else if(v=d('data-pag')){const p=db.prods.find(x=>x.id==v),r=await sb.from('productos').update({agotado:!p.ag}).eq('id',v);if(r.error)return toast(msgErr(r.error));await loadProds();render();toast(p.ag?'Producto disponible':'Marcado como agotado')}
+else if(v=d('data-pdel')){if(!confirm('¿Eliminar este producto?'))return;const r=await sb.from('productos').delete().eq('id',v);if(r.error)return toast(msgErr(r.error));await loadProds();render();toast('Producto eliminado')}
+else if(v=d('data-rs')){const r=await sb.from('reportes').update({estado:'resuelto'}).eq('id',v);if(r.error)return toast(msgErr(r.error));await loadReps();render()}
+else if(v=d('data-rdel')){const r=await sb.from('resenas').delete().eq('id',v);if(r.error)return toast(msgErr(r.error));await loadRevs();$('#revform').dataset.k='';render()}});
+document.addEventListener('change',async e=>{const t=e.target;
+if(t.dataset.es){const r=await sb.from('pedidos').update({estado:t.value}).eq('id',t.dataset.es);if(r.error){toast(msgErr(r.error));await loadOrders();return renderAdmin()}toast('Estado actualizado');await loadOrders();render()}});
+$('#calm').onclick=()=>{const on=!calmOn();document.documentElement.classList.toggle('calm',on);try{localStorage.setItem('rcalm',on?'1':'0')}catch(e){}calmUI();if(on)clearTimeout(ct);else show(ci)};calmUI();
+
+/* ---- reportes ---- */
+$('#rps').onclick=async()=>{const f=$('#rpf').files[0],o=$('#rpo').value,d=$('#rpd').value.trim();if(!o||!d)return toast('Elige pedido y describe el problema');if(f&&!okImg(f,8))return toast('Solo imágenes de hasta 8 MB');
+const b=$('#rps');b.disabled=true;
+try{let path='';if(f){const blob=await resizeImg(f,1200,.82);path=perfil.id+'/reportes/'+Date.now()+'.jpg';const up=await sb.storage.from('comprobantes').upload(path,blob,{contentType:'image/jpeg'});if(up.error)throw up.error}
+const r=await sb.from('reportes').insert({user_id:perfil.id,email:perfil.email,pedido_id:+o,descripcion:d,foto:path});if(r.error)throw r.error;
+$('#rpd').value='';$('#rpf').value='';await loadReps();render();toast('Reporte enviado 📨')}catch(e){toast(msgErr(e))}finally{b.disabled=false}};
+
+/* ---- agregar producto (admin) con foto desde el dispositivo ---- */
+$('#af').onchange=e=>{const f=e.target.files[0],pv=$('#apv');if(f&&f.type.startsWith('image/')){pv.src=URL.createObjectURL(f);pv.hidden=false}else pv.hidden=true};
+$('#aadd').onclick=async()=>{const n=$('#an').value.trim(),p=parseFloat($('#ap').value);if(!n||!(p>0))return toast('Completa nombre y precio');const b=$('#aadd');b.disabled=true;
+try{const f=$('#af').files[0],img=f?await uploadProdImg(f):'';
+const r=await sb.from('productos').insert({nombre:n,precio:p,categoria:$('#ac').value.trim()||'Otros',emoji:$('#ae').value.trim()||'🍫',descripcion:$('#ad').value.trim(),gradiente:'#5a2e1b,#c62400',img});if(r.error)throw r.error;
+['an','ap','ac','ae','ad','af'].forEach(i=>$('#'+i).value='');$('#apv').hidden=true;await loadProds();render();toast('Producto agregado ✅')}catch(e){toast(msgErr(e))}finally{b.disabled=false}};
+$('#arf').onclick=async()=>{await refreshData();toast('Actualizado')};
+setInterval(()=>{if(adm()&&$('#v-adm').classList.contains('on')&&!mEl.classList.contains('on')&&!document.activeElement.matches('select,input,textarea'))refreshData()},25000);
+
+/* ---- cuenta: ingresar, crear cuenta (sin confirmar correo) y salir ---- */
+$('#auth').onclick=async()=>{if(me()){await sb.auth.signOut();perfil=null;cart={};db.favs=new Set();db.orders=[];db.reps=[];$('#revform').dataset.k='';upd();render();toast('Sesión cerrada');go('home')}else go('auth')};
+$('#sw').onclick=e=>{e.preventDefault();mode=mode==='in'?'up':'in';$('#atit').textContent=$('#go').textContent=mode==='in'?'Ingresar':'Crear cuenta';$('#sw').textContent=mode==='in'?'Crear cuenta':'Ya tengo cuenta';$('#nmw').hidden=mode==='in'};
+$('#go').onclick=async()=>{const em=$('#em').value.trim().toLowerCase(),pw=$('#pw').value;if(!em||pw.length<6)return(toast('Correo y contraseña (mín. 6 caracteres)'),chRx('no'));
+if(!sb)return toast('No se pudo conectar con la tienda');const b=$('#go');b.disabled=true;
+try{if(mode==='up'){const nm=$('#nm').value.trim()||em.split('@')[0],r=await sb.auth.signUp({email:em,password:pw,options:{data:{name:nm}}});if(r.error)throw r.error;
+if(r.data.user&&r.data.user.identities&&r.data.user.identities.length===0)throw new Error('Ese correo ya existe');
+if(!r.data.session){const s=await sb.auth.signInWithPassword({email:em,password:pw});if(s.error)throw s.error}}
+else{const r=await sb.auth.signInWithPassword({email:em,password:pw});if(r.error)throw r.error}
+const{data:{session}}=await sb.auth.getSession();await setUser(session.user);$('#revform').dataset.k='';
+toast('¡Bienvenido/a! 🍫');chRx('yes');render();setTimeout(()=>go(adm()?'adm':'cat'),1100)}
+catch(e){toast(msgErr(e));chRx('no')}finally{b.disabled=false}};
+
+/* ---- dibujar todo ---- */
+function render(){renderChips();renderGrid();
+$('#fav').innerHTML=db.prods.filter(p=>!p.ag).slice(0,4).map(card).join('');
+const u=me();$('#auth').textContent=u?'Salir ('+(u.nombre||'').split(' ')[0]+')':'Ingresar';$('#lp').hidden=$('#lr').hidden=!u;$('#la').hidden=!adm();
+renderMine();renderReports();renderRevs();if(adm())renderAdmin();upd()}
+
+/* ===== efectos: luz que sigue al mouse, inclinación 3D, revelar al scroll ===== */
+document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.card,.feat>div,.step');if(!c)return;const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',y+'px');
+if(c.classList.contains('card')&&e.pointerType==='mouse'){c.style.setProperty('--ry',((x/r.width-.5)*8).toFixed(2)+'deg');c.style.setProperty('--rx',((.5-y/r.height)*8).toFixed(2)+'deg')}});
+document.addEventListener('pointerout',e=>{const c=e.target.closest?.('.card');if(c&&!c.contains(e.relatedTarget)){c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')}});
+const io='IntersectionObserver'in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
+function reveal(){$$('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+const hd=$('header'),sp=$('#sp'),tp=$('#top');
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;sp.style.width=(h>0?y/h*100:0)+'%';hd.classList.toggle('sc',y>10);tp.classList.toggle('on',y>600)},{passive:true});
+tp.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+/* ===== Choco: asistente con conocimiento del proyecto ===== */
+const nz=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9\s]/g,' ').replace(/\s+/g,' ').trim();
+const GEN=['cacao','chocolate','para','con','los','las','del','surtidos'];
+let lastP=null,busy=false;
+const R=(re,t)=>re.test(t);
+function msg(t,c,acts){const m=document.createElement('div');m.className='m '+c;m.textContent=t;
+(acts||[]).forEach(a=>{const b=document.createElement('button');b.className='ma';b.textContent=a[0];b.onclick=a[1];m.append(b)});
+$('#msgs').append(m);$('#msgs').scrollTop=1e5;return m}
+const hi=sel=>{document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const el=$(sel);if(el&&!el.hidden){el.classList.add('hl');el.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>el.classList.remove('hl'),5000)}};
+const addP=id=>addToCart(id,1);
+const A={cat:['Ver catálogo',()=>go('cat')],ped:['Mis pedidos',()=>go('ped')],rep:['Reportar',()=>go('rep')],auth:['Ingresar / Crear cuenta',()=>go('auth')],cart:['Abrir mi pedido',()=>drawerOpen(true)],
+fb:['Facebook',()=>open('https://www.facebook.com/share/1KiDgZk775/','_blank')],ig:['Instagram',()=>open('https://www.instagram.com/comyera','_blank')],tt:['TikTok',()=>open('https://www.tiktok.com/@deni987_18','_blank')],
+th:['Mostrarme dónde',()=>hi('#theme')]};
+const lista=a=>a.map(p=>'• '+p.n+' — '+money(p.p)).join('\n');
+function findProds(t){const w=t.split(' ');let best=[],top=0;db.prods.forEach(p=>{const tk=nz(p.n).split(' ').filter(x=>(x.length>=4||/^\d+$/.test(x))&&!GEN.includes(x));
+const sc=tk.filter(k=>{const st=k.length>4?k.slice(0,k.length-1):k;return w.some(x=>x.startsWith(st)||(x.length>=4&&st.startsWith(x)))}).length;
+if(sc>top){top=sc;best=[p]}else if(sc&&sc===top)best.push(p)});return best}
+function think(raw){const t=nz(raw),u=me(),nom=u?u.name.split(' ')[0]:'';
+if(R(/(^| )(hola|holi|holaa+|hey|buenas|buen dia|buenos dias|ola|que tal|saludos|alo)( |$)/,t))return[`¡Hola${nom?', '+nom:''}! 🍫 Soy Choco. Puedo contarte de nuestros chocolates, precios, cómo pedir y pagar. ¿Qué te gustaría saber?`];
+if(R(/gracias|thank|genial|excelente|perfecto/,t))return['¡De nada! 😊 Aquí estaré si necesitas algo más. ¡Que disfrutes tu chocolate! 🍫'];
+if(R(/adios|chau|hasta luego|nos vemos|bye/,t))return['¡Hasta pronto! 👋 Vuelve cuando se te antoje un chocolate.'];
+if(R(/quien eres|que eres|como te llamas|tu nombre|eres (una )?(ia|robot|bot|persona)|inteligencia artificial/,t))return['Soy Choco 🍫, el asistente de ROSARIO. Soy una IA sencilla: no sé de todo, pero conozco bien esta tienda: productos, precios, pedidos, pagos y reportes.'];
+if(R(/que puedes|en que me ayudas|ayuda|ayudame|que sabes/,t))return['Puedo ayudarte con:\n• Productos y precios\n• Recomendaciones\n• Cómo pedir y pagar\n• Subir comprobante y ver tu pedido\n• Reportar un problema\n• Ubicación, redes y datos del proyecto',[A.cat]];
+const pr=findProds(t);const buy=R(/pedir|comprar|quiero|agrega|llevar|dame|ordenar/,t);
+if(pr.length===1){const p=pr[0];lastP=p;return[`${p.e||'🍫'} ${p.n}: ${money(p.p)}.\n${p.d||''} Categoría: ${p.c}.`+(buy?'\n¿Lo agrego a tu pedido?':''),[['Agregar al pedido',()=>addP(p.id)],A.cat]]}
+if(pr.length>1)return['Encontré varias opciones:\n'+lista(pr)+'\n¿Cuál te interesa?',[A.cat]];
+if(lastP&&R(/^(y |entonces )?(cuanto|que precio|precio|vale|cuesta|que es|de que|como es)/,t)&&!R(/todos|catalogo|productos/,t)){const p=lastP;return[`${p.n}: ${money(p.p)}. ${p.d||''}`,[['Agregar al pedido',()=>addP(p.id)]]]}
+if(R(/yape|pago|pagar|deposito|comprobante|transferen|plin|captura/,t))return['Para pagar: 1) Confirma tu pedido en 🛒. 2) Paga por Yape o depósito. 3) Entra a "Mis pedidos" y sube la captura de tu comprobante (imagen de hasta 2 MB). Luego el administrador la revisa y cambia el estado a "pagado".\nSi necesitas el número de Yape, consúltalo por las redes de ROSARIO.',[A.ped,A.ig]];
+if(R(/estado|seguimiento|mi pedido|mis pedidos|donde esta mi|ya llego|cuando llega|cancelar/,t)){if(R(/cancel/,t))return['Mientras tu pedido esté "pendiente" puedes cancelarlo en "Mis pedidos" con el botón Cancelar.',[A.ped]];return['Los estados son: pendiente → comprobante enviado → pagado → entregado. Míralo en "Mis pedidos" (necesitas haber ingresado).',[A.ped]]}
+if(R(/como (pido|compro|hago|ordeno)|pedir|comprar|hacer un pedido|carrito|pedido/,t))return['Es fácil: 1) Ingresa o crea tu cuenta. 2) Ve al Catálogo y toca "Agregar al pedido". 3) Abre 🛒 Pedido, revisa el total y confirma. 4) Sube tu comprobante de pago en "Mis pedidos".',[A.cat,A.cart]];
+if(R(/report|reclamo|queja|danad|dano|roto|derret|mal estado|problema|llego mal/,t))return['Si algo llegó mal, entra a "Reportar", elige tu pedido, cuéntanos qué pasó y adjunta una foto (opcional). Verás el estado de tu reporte ahí mismo.',[A.rep]];
+if(R(/contrasena|clave|password/,t))return['Por ahora no hay recuperación de contraseña en esta versión. Puedes crear otra cuenta con otro correo o escribirnos por redes.',[A.fb]];
+if(R(/(^| )(mi )?cuenta( |$)|ingresar|iniciar sesion|registr|login|crear usuario|salir|cerrar sesion/,t))return[u?`Ya ingresaste como ${u.name}. Para salir, toca "Salir" arriba a la derecha.`:'Toca "Ingresar" arriba a la derecha. Si es tu primera vez, elige "Crear cuenta" con tu nombre, correo y una contraseña de 6+ caracteres.',[A.auth]];
+if(R(/tema|oscuro|claro|modo|dark/,t))return['Arriba hay un selector de tema: Sistema 🖥️, Claro ☀️ u Oscuro 🌙.',[A.th]];
+if(R(/admin|administrador|panel/,t))return['El panel de administrador es solo para el dueño de la tienda: ahí se agregan productos, se cambian precios y se revisan pedidos y reportes.'];
+if(R(/donde|ubicacion|direccion|quedan|estan ubicad|local|tienda fisica|visitar/,t)&&!R(/proceso|cacao sale|viene/,t))return['Estamos en Quillabamba, La Convención · Cusco, Perú 📍. Para direcciones exactas o visitas, escríbenos por redes.',[A.fb,A.ig]];
+if(R(/redes|facebook|instagram|tiktok|contacto|contactar|escribir|whatsapp|telefono|celular|numero|horario|atienden|abierto/,t))return['No tengo teléfono ni horarios cargados aquí, pero nos responden por redes sociales 📲',[A.fb,A.ig,A.tt]];
+if(R(/envio|delivery|entrega|despacho|reparto|llevan a|provincia/,t))return['La página promete entrega cuidada 🚚 y, si algo llega dañado, puedes reportarlo con foto. Costos y zonas de envío no los tengo; consúltalos por redes antes de pedir.',[A.fb,A.rep]];
+if(R(/quien (te |la |lo )?(creo|hizo|desarrollo|diseno|programo)|creador|autor|proyecto|instituto|istp|yeral/,t))return['Esta página es el proyecto de Yeral Itusaca, del ISTP Urusayhua 🎓.'];
+const ps=db.prods;if(!ps.length)return['Aún no hay productos cargados.'];
+if(R(/barat|economic|menos cuesta|mas bajo|accesible/,t)){const p=[...ps].sort((a,b)=>a.p-b.p)[0];lastP=p;return[`Lo más económico es ${p.n} a ${money(p.p)} 😉`,[['Agregar al pedido',()=>addP(p.id)],A.cat]]}
+if(R(/mas caro|premium|de lujo|mas costoso/,t)){const p=[...ps].sort((a,b)=>b.p-a.p)[0];lastP=p;return[`Nuestro producto de mayor precio es ${p.n}: ${money(p.p)}.`,[['Agregar al pedido',()=>addP(p.id)],A.cat]]}
+if(R(/regalo|regalar|cumple|aniversario|sorprender|detalle|enamor|novia|novio/,t)){const p=ps.find(x=>/bomb|caja|surtid/i.test(x.n))||ps[1]||ps[0];lastP=p;return[`Para regalar te recomiendo ${p.n} (${money(p.p)}) ${p.e||'🎁'}. ${p.d||''}`,[['Agregar al pedido',()=>addP(p.id)],A.cat]]}
+if(R(/frio|caliente|taza|beber|bebida|desayuno/,t)){const l=ps.filter(x=>x.c==='Bebidas');if(l.length)return['Para tomar tenemos:\n'+lista(l),[A.cat]]}
+if(R(/recomien|sugier|cual me|el mejor|favorit|popular|mas pedido|que pido|no se que/,t)){const f=ps.slice(0,4);return['Los favoritos de la página son:\n'+lista(f)+'\nSi dudas, empieza por '+f[0].n+' 🍫',[A.cat]]}
+const cats=[...new Set(ps.map(x=>x.c))];const ct=cats.find(c=>t.includes(nz(c).slice(0,-1)));
+if(ct){const l=ps.filter(x=>x.c===ct);return[`En ${ct} tenemos:\n`+lista(l),[A.cat]]}
+if(R(/catalogo|productos|que (venden|tienen|hay|ofrecen)|lista|menu|precios|cuanto cuesta|cuanto vale|cuanto sale/,t))return['Estos son nuestros productos:\n'+lista(ps),[A.cat]];
+if(R(/vegano|alerg|gluten|lactosa|azucar|calorias|ingrediente|que lleva|contiene|diabet/,t))return['No tengo los ingredientes ni datos de alergias de cada producto cargados aquí. Para estar seguro, consúltalo por redes antes de pedir 🙏',[A.fb,A.ig]];
+if(R(/origen|convencion|quillabamba|cosech|ferment|proceso|tostad|secad|de donde|artesanal|natural|quinua/,t))return['Nuestro cacao viene de La Convención, Cusco 🌱. Se cosecha, fermenta, seca y tuesta con paciencia, y se trabaja en pequeños lotes con ingredientes como la quinua. ',[A.cat]];
+if(R(/que es rosario|sobre rosario|nosotros|historia|quienes son|rosario/,t))return['ROSARIO es una tienda de chocolates artesanales hechos con cacao de La Convención, Cusco 🍫 Pide desde tu celular y paga con Yape o depósito.',[A.cat]];
+if(R(/cacao|chocolate|dulce/,t))return['¡Nos encanta el chocolate! 🍫 Mira estas opciones:\n'+lista(ps.slice(0,5)),[A.cat]];
+return null}
+const sug=['¿Qué productos tienen?','Recomiéndame algo','¿Cómo pido?','¿Cómo pago?','¿Dónde están?','Reportar un problema'];
+$('#qs').innerHTML=sug.map(q=>`<button>${q}</button>`).join('');
+/* ===== IA gratuita (Pollinations, sin clave) como respaldo cuando Choco no entiende ===== */
+const hist=[];let lastAI=0;
+const sysPrompt=()=>`Eres Choco, la mascota y asistente virtual de ROSARIO, una tienda web de chocolates artesanales hechos con cacao de La Convención, Quillabamba, Cusco, Perú. Hablas en español peruano, amable y breve (máximo 3 frases, pocos emojis). Solo hablas de ROSARIO, sus chocolates y cómo usar la web.
+Productos y precios actuales:
+${db.prods.map(p=>`- ${p.n} (${p.c}): S/ ${p.p.toFixed(2)}. ${p.d||''}`).join('\n')}
+Cómo se compra: el cliente crea cuenta o ingresa, agrega productos al pedido, confirma y paga por Yape o depósito; luego sube la captura del comprobante en "Mis pedidos". Si algo llega dañado, puede reportarlo con foto en "Reportar". Yape y WhatsApp de ROSARIO: 930508729. Redes: Facebook, Instagram y TikTok de ROSARIO. La página es un proyecto de Yeral Itusaca, ISTP Urusayhua.
+Reglas: NO inventes precios, teléfonos, horarios, costos de envío, ingredientes ni promociones. Si no sabes algo, dilo y sugiere escribir por las redes de ROSARIO. Si preguntan algo ajeno a ROSARIO, responde en una frase y vuelve al tema de los chocolates.`;
+async function askAI(q){
+ if(!navigator.onLine||Date.now()-lastAI<31000)return null; /* el servicio gratuito permite 1 consulta cada ~30 s */
+ lastAI=Date.now();const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),20000);
+ try{const r=await fetch('https://text.pollinations.ai/openai',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,
+ body:JSON.stringify({model:'openai',temperature:.5,max_tokens:220,messages:[{role:'system',content:sysPrompt()},...hist.slice(-6),{role:'user',content:q}]})});
+ if(!r.ok)return null;const j=await r.json();let a=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'').trim();
+ a=a.split('\n').filter(l=>!/pollinations|support our mission|sponsor/i.test(l)).join('\n').trim();
+ return a?a.slice(0,700):null}catch(e){return null}finally{clearTimeout(to)}}
+async function ask(q){if(busy)return;busy=true;msg(q,'u');const tp=msg('','b typing');tp.innerHTML='<i></i><i></i><i></i>';$('#mas').classList.add('talk');
+let r;try{r=think(q)}catch(e){r=null}
+if(r)await new Promise(ok=>setTimeout(ok,500+Math.min(900,r[0].length*6)));
+else{const a=await askAI(q);if(a)r=[a];else await new Promise(ok=>setTimeout(ok,600))}
+tp.remove();$('#mas').classList.remove('talk');
+if(r){msg(r[0],'b',r[1]);hist.push({role:'user',content:q},{role:'assistant',content:r[0]})}
+else msg('Esa no me la sé 🤔 pero puedo ayudarte con productos y precios, cómo pedir o pagar, reportes, ubicación y redes. Si es otra cosa, escríbenos y te responden:','b',[A.cat,A.fb,A.ig]);busy=false}
+$$('#qs button').forEach(b=>b.onclick=()=>ask(b.textContent));
+$('#mas').onclick=()=>{$('#chat').classList.toggle('on');$('#bub').hidden=true;if(!$('#msgs').children.length)msg('¡Hola! Soy Choco 🍫, el asistente de ROSARIO. Pregúntame lo que quieras sobre nuestros chocolates, precios, pedidos o pagos.','b')};
+$('#chx').onclick=()=>$('#chat').classList.remove('on');
+$('#cf').onsubmit=e=>{e.preventDefault();const v=$('#ci').value.trim();if(!v)return;$('#ci').value='';ask(v)};
+setTimeout(()=>{$('#bub').hidden||($('#bub').textContent='Toca y conversa conmigo 👆')},9000);
+/* ===== Choco del login: gestos con el correo, se tapa los ojos con la contraseña ===== */
+const cho=$('#cho'),cht=$('#cht'),G=['wink','wave','hands','tilt','tongue','jump'];let gT,lastG='';
+const say=t=>cht.textContent=t,stt=x=>cho.dataset.st=x;
+function gest(g){cho.dataset.g='';void cho.getBoundingClientRect();cho.dataset.g=g;clearTimeout(gest.t);gest.t=setTimeout(()=>cho.dataset.g='',1800)}
+function look(el){const f=Math.min(1,el.value.length/24);cho.style.setProperty('--px',(1+f*4.5)+'px');cho.style.setProperty('--py','2px')}
+const stopG=()=>clearInterval(gT);
+function startG(){stopG();gT=setInterval(()=>{if(cho.dataset.st!=='email')return;let g;do{g=G[Math.floor(Math.random()*G.length)]}while(g===lastG);lastG=g;gest(g)},2600)}
+[$('#em'),$('#nm')].forEach(e=>{e.addEventListener('focus',()=>{stt('email');say(e.id==='em'?'Escribe tu correo… 👀':'¿Cómo te llamas? 😄');look(e);gest('wink');startG()});
+e.addEventListener('input',()=>look(e));e.addEventListener('blur',()=>{stopG();if(cho.dataset.st==='email'){stt('idle');cho.style.setProperty('--px','1.5px');cho.style.setProperty('--py','.5px')}})});
+$('#pw').addEventListener('focus',()=>{stopG();stt('pass');say('¡No miro! 🙈')});
+$('#pw').addEventListener('blur',()=>{if(cho.dataset.st==='pass'){stt('idle');say('Listo, ya puedo mirar 😄')}});
+function chRx(k){stopG();stt(k);say(k==='no'?'Uy… revisa tus datos 😟':'¡Bienvenido/a! 🎉');clearTimeout(chRx.t);if(k==='no')chRx.t=setTimeout(()=>{stt(document.activeElement===$('#pw')?'pass':'idle');say('Inténtalo otra vez 💪')},1500)}
+function chHello(){stt('idle');say('¡Hola! Soy Choco 🍫');cho.style.setProperty('--px','1.5px');cho.style.setProperty('--py','.5px');setTimeout(()=>gest('wave'),500)}
+$$('.feat>div,.step').forEach(e=>e.tabIndex=0);
+
+/* ===== Choco ahora conoce Yape, tarjeta y WhatsApp ===== */
+A.wa=['Pedir por WhatsApp',()=>open('https://wa.me/'+WA_NUM,'_blank')];
+const _think0=think;
+think=function(raw){const t=nz(raw);
+if(R(/yape|pago|pagar|deposito|comprobante|transferen|plin|captura|tarjeta/,t))return['Puedes pagar con Yape (QR) o ver el formulario de tarjeta 💳. Con Yape: confirma tu pedido, escanea el QR o yapea al '+YAPE_NUM+', y sube la captura de tu comprobante. El administrador lo revisa y cambia el estado a "pagado". También puedes pedir por WhatsApp.',[A.cart,A.wa,A.ped]];
+if(R(/whatsapp|telefono|celular|numero|contacto|contactar|llamar/,t))return['Escríbenos por WhatsApp al '+YAPE_NUM+' 💬 o por nuestras redes.',[A.wa,A.fb,A.ig]];
+if(R(/como (pido|compro|hago|ordeno)|hacer un pedido/,t))return['Es fácil: 1) Mira el Catálogo y agrega productos 🛒. 2) Ingresa o crea tu cuenta (es rápido, sin confirmar correo). 3) Confirma el pedido y paga con Yape. 4) Sube tu comprobante. ¿Prefieres WhatsApp? También puedes enviar tu pedido por ahí.',[A.cat,A.cart,A.wa]];
+return _think0(raw)};
+/* ===== arranque: carga productos y reseñas desde Supabase ===== */
+sb&&sb.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT'&&perfil){perfil=null;db.favs=new Set();db.orders=[];db.reps=[];setTimeout(render,0)}});
+(async()=>{try{if(!sb)throw new Error('Sin librería de Supabase');await Promise.all([loadProds(),loadRevs()]);
+const{data:{session}}=await sb.auth.getSession();if(session)await setUser(session.user)}catch(e){console.error(e);loadErr=true;toast('No se pudo conectar con la tienda')}
+loaded=true;render();reveal()})();
+render();reveal();
+
+</script>
+</body>
+</html>

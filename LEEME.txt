@@ -1,0 +1,32 @@
+ROSARIO · Tienda con Supabase — cómo ponerla a funcionar
+=========================================================
+
+1) BASE DE DATOS (una sola vez)
+   - Entra a tu proyecto en Supabase → "SQL Editor" → "New query".
+   - Abre el archivo rosario_supabase.sql, copia TODO, pégalo y pulsa "Run".
+   - Eso crea las tablas, la seguridad, las carpetas de fotos, los productos
+     iniciales y el usuario ADMIN:
+         Correo:      lareyccolomita@gmail.com
+         Contraseña:  ccoloma
+   - También hace que los usuarios nuevos queden confirmados al instante
+     (sin pedirles confirmar el correo).
+   - Se puede volver a ejecutar sin problema.
+
+2) DOBLE SEGURO CONTRA LA CONFIRMACIÓN DE CORREO (recomendado)
+   - Supabase → Authentication → Sign In / Providers → Email
+   - Desactiva "Confirm email" y guarda.
+
+3) SUBIR LA PÁGINA
+   Sube todo al hosting tal cual: index.html, logo.png y las carpetas img/ y js/.
+   (Para probar en tu PC no sirve abrirlo con doble clic en algunos navegadores;
+   usa tu hosting o una extensión como Live Server.)
+
+4) COSAS QUE DEBES SABER
+   - Yape / WhatsApp configurados: 930508729 (QR en img/yape-qr.png).
+   - Pago con tarjeta: solo muestra el formulario y termina ahí (demostración,
+     no cobra ni guarda nada).
+   - Pago con Yape: el cliente ve el QR, paga y sube su comprobante; tú lo ves
+     en el Panel admin y cambias el estado (pendiente → comprobante → pagado → entregado).
+   - Las reseñas las puede escribir un cliente cuando tiene un pedido "pagado" o
+     "entregado". Para probar: haz un pedido, márcalo "entregado" desde el admin.
+   - Cambia la contraseña del admin cuando termines tus pruebas/presentación.
